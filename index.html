@@ -283,6 +283,37 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 @media (max-width:1023px){.tabbar a{font-size:10px}}
 @media (max-width:640px){.role-switch button{font-size:13px;padding:0 10px!important;white-space:nowrap}}
 
+/* support chat */
+.chat-fab{position:fixed;right:24px;bottom:24px;z-index:55;width:58px;height:58px;border-radius:50%;border:none;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,255,244,.25),0 6px 20px rgba(0,0,0,.6);transition:transform .15s}
+.chat-fab:hover{transform:scale(1.05)}
+.chat-fab.open{background:var(--surface-2);color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.6)}
+.chat{position:fixed;right:24px;bottom:96px;z-index:56;width:380px;height:min(600px,calc(100vh - 130px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-2);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.7);overflow:hidden;animation:fade .15s}
+.chat-h{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px;border-bottom:1px solid var(--line)}
+.chat-av{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#000;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.online{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:6px;vertical-align:1px}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;flex-direction:column;gap:6px;max-width:86%}
+.msg.bot{align-self:flex-start}.msg.me{align-self:flex-end;align-items:flex-end}
+.bubble{padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.msg.bot .bubble{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me .bubble{background:var(--accent);color:#000;border-bottom-right-radius:4px}
+.msg-links{display:flex;flex-wrap:wrap;gap:6px}
+.chip-link{font-size:13px;color:var(--accent);text-decoration:none;padding:4px 0}
+.typing{display:flex;gap:4px;align-items:center;min-height:20px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+.chip-btn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-size:13px;color:var(--text)}
+.chip-btn:hover{border-color:var(--accent);color:var(--accent)}
+.chat-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-f .input{min-height:44px;border-radius:999px}
+@media (max-width:1023px){
+  .chat-fab{right:16px;bottom:82px;width:52px;height:52px}
+  .chat{right:0;left:0;bottom:0;top:0;width:auto;height:auto;border-radius:0;border:none;z-index:70}
+  .chat-fab.open{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -373,8 +404,39 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     'Szabó Máté\tmate@pelda.hu\t+36 70 000 0000\t184\t44\tM\tModell\tPrémium\t15000\n' +
     'Tóth Dóra\t\t+36 30 000 0001\t168\t38\tXS\tModell\tAlap\t0';
 
+  /* ---------- support chat ---------- */
+  var GO = { shoots: ['#/m/shoots', 'Fotózások megnyitása'], photos: ['#/m/photos', 'Fotóim megnyitása'], badge: ['#/m/badge', 'Badge megnyitása'], cast: ['#/m/castings', 'Castingok megnyitása'], inq: ['#/m/inquiries', 'Megkeresések megnyitása'], prof: ['#/m/profile', 'Adatlap megnyitása'], pay: ['#/m/payments', 'Befizetések megnyitása'] };
+  var FAQ = [
+    { k: ['foglalo', 'hatarido', 'mikor kell fizet', 'fizetni', 'befizet', 'hatralek', 'utal'], a: 'A foglaló 15 000 Ft, ezzel lefoglalod a helyed a fotózásra. A csomag teljes díját legkésőbb a fotózás előtti napig kötelező rendezni. A határidő előtt e-mailben és itt is emlékeztetünk.', go: ['shoots'] },
+    { k: ['klarna', 'reszlet', 'kartya', 'apple pay', 'google pay', 'fizetesi mod', 'hogyan fizet'], a: 'Fizethetsz bankkártyával (Apple Pay és Google Pay is működik), vagy Klarnával 3 kamatmentes részletben, 30 naponta. A fizetési módot a foglalásnál vagy a badge vásárlásánál választod ki.' },
+    { k: ['csomag', 'ar ', 'arak', 'mennyibe', 'kerul', 'alap', 'optimalizalt', 'premium'], a: 'Három csomag közül választhatsz: Alap 85 000 Ft, Optimalizált 145 000 Ft, Prémium 195 000 Ft. Mindegyik tartalmát a Fotózások oldalon látod.', go: ['shoots'] },
+    { k: ['idopont', 'fotozas', 'mikor van', 'modosit', 'atrak', 'mas nap'], a: 'A szabad fotózási időpontokat a Fotózások oldalon látod, ott tudsz napot és csomagot választani. Ha egy meglévő időpontot módosítanál, írd meg itt, és egy munkatárs egyeztet veled.', go: ['shoots'], human: true },
+    { k: ['foto', 'kep', 'letolt', 'galeria', 'zip', 'felbontas'], a: 'A fotóidat a Fotóim oldalon találod. Minden képet egyenként is letölthetsz teljes felbontásban, vagy egyben ZIP-ként. A képek a fotózás után pár napon belül kerülnek fel.', go: ['photos'] },
+    { k: ['badge', 'arany', 'ezust', 'bronz', 'kiemel'], a: 'A badge előrébb hozza a profilodat a modellkeresőben. Bronz, Ezüst és Arany szint van, 2 hónaptól 2 évig. Lejárat előtt 7 nappal emlékeztetünk, utána a badge automatikusan lekerül.', go: ['badge'] },
+    { k: ['casting', 'jelentkez'], a: 'A MASKOFF castingjait a Castingok oldalon látod. Egy gombnyomással jelentkezhetsz, és visszaigazoljuk az időpontot.', go: ['cast'] },
+    { k: ['megkereses', 'munka', 'ajanlat', 'ugyfel', 'dij', 'elfogad'], a: 'Az ügyfelek ajánlatai a Megkeresések fülön vannak. Mindegyiknél látod a díjat és a részleteket, és ott tudod elfogadni, elutasítani vagy kérdezni.', go: ['inq'] },
+    { k: ['adatlap', 'meret', 'magassag', 'profil', 'modosit adat', 'bemutatkoz'], a: 'Az adataidat az Adatlapom oldalon tudod módosítani. Mentés után a MASKOFF jóváhagyja, és utána frissül a nyilvános profilod.', go: ['prof'] },
+    { k: ['szamla', 'invoice', 'pdf'], a: 'A számláidat a Befizetések oldalon találod, minden befizetés mellett letölthető PDF-ben.', go: ['pay'] },
+    { k: ['jelszo', 'belep', 'bejelentkez', 'elfelejt'], a: 'Ha nem tudsz belépni, a belépés oldalon kattints az „Elfelejtett jelszó?” linkre, és e-mailben küldünk egy új jelszó beállításához szükséges linket.' },
+    { k: ['elerheto', 'szunet', 'nyaral', 'nem vallal', 'nem elerheto'], a: 'Ha egy ideig nem vállalsz munkát, kapcsold ki az „Elérhető vagyok” kapcsolót. A profilod ekkor „nem elérhető” jelzést kap, és nem kapsz új megkeresést.' },
+    { k: ['lemond', 'visszaterit', 'visszakap', 'penzvissza', 'reklamac', 'panasz'], a: 'Lemondásnál és visszatérítésnél a szerződési feltételek az irányadók, ezt egy munkatársunk nézi meg személyesen.', human: true },
+    { k: ['munkatars', 'ember', 'ugyintez', 'beszelnek', 'hivjon', 'telefon'], handoff: true },
+    { k: ['szia', 'hello', 'hali', 'jo napot', 'udv'], a: 'Szia! Miben segíthetek? Kérdezhetsz a fizetésről, a fotózásokról, a fotóidról, a badge-ekről vagy a megkeresésekről.' },
+    { k: ['koszon', 'koszi', 'kosz'], a: 'Szívesen! Ha bármi más kérdésed van, itt vagyok.' }
+  ];
+  var CHIPS = ['Mikor kell fizetni?', 'Hogyan töltöm le a fotóimat?', 'Mi az a badge?', 'Beszélnék egy munkatárssal'];
+  function norm(t) { return (' ' + t + ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function botAnswer(q) {
+    var n = norm(q), best = null, score = 0;
+    FAQ.forEach(function (f) { var sc = f.k.filter(function (k) { return n.indexOf(k) >= 0; }).length; if (sc > score) { score = sc; best = f; } });
+    if (best && best.handoff) return { handoff: true };
+    if (!best) return { t: 'Ezt nem tudom biztosan megválaszolni. Átadjam a kérdésed egy munkatársnak? Munkaidőben általában egy órán belül válaszol itt és e-mailben is.', chips: ['Igen, adjuk át', 'Mikor kell fizetni?', 'Hogyan töltöm le a fotóimat?'] };
+    return { t: best.a, go: best.go, chips: best.human ? ['Beszélnék egy munkatárssal'] : null };
+  }
+
   /* ---------- state ---------- */
   var S = {
+    chat: false, chatTyping: false, chatDraft: '', chatMsgs: [{ from: 'bot', t: 'Szia! A MASKOFF ügyfélszolgálata vagyok. Kérdezz bátran a fizetésről, a fotózásokról, a fotóidról vagy a badge-ekről.', chips: CHIPS }],
     inqSt: store.get('inqSt', {}), inq: null, inqFilter: 'open',
     avail: store.get('avail', true), read: store.get('read', false), applied: store.get('applied', { c2: true }),
     shoot: 's2', pkg: 'opt', tier: 'arany', dur: '6', pay: 'card', bell: false, modal: null, lightbox: null,
@@ -642,16 +704,40 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     return '<div class="overlay lightbox" data-act="closelb" role="dialog" aria-modal="true" aria-label="Fotó ' + (S.lightbox + 1) + '"><img src="' + PH[k] + '" alt="Popper Petra, portfóliókép ' + (S.lightbox + 1) + '" data-stop="1"><div class="lb-bar" data-stop="1"><a class="btn btn-light btn-sm" href="' + PH[k] + '" download="popper-petra-' + (S.lightbox + 1) + '.jpg">' + I.dl + 'Letöltés</a><button type="button" class="btn btn-sm" data-act="prev" aria-label="Előző">‹</button><button type="button" class="btn btn-sm" data-act="next" aria-label="Következő">›</button><button type="button" class="btn btn-sm" data-act="closelb" aria-label="Bezárás">' + I.x + '</button></div></div>';
   }
 
+  function vChat(r) {
+    if (r.indexOf('m/') !== 0 && r !== 'login') return '';
+    var fab = '<button type="button" class="chat-fab' + (S.chat ? ' open' : '') + '" data-act="chat" aria-label="' + (S.chat ? 'Ügyfélszolgálat bezárása' : 'Ügyfélszolgálat megnyitása') + '" aria-expanded="' + S.chat + '">' + (S.chat ? I.x : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>') + '</button>';
+    if (!S.chat) return fab;
+    var last = S.chatMsgs[S.chatMsgs.length - 1];
+    return fab + '<section class="chat" role="dialog" aria-label="MASKOFF ügyfélszolgálat"><header class="chat-h"><span class="chat-av">M</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">MASKOFF ügyfélszolgálat</div><div class="xs muted"><span class="online"></span>Azonnal válaszolunk · munkatárs munkaidőben</div></div><button type="button" class="icon-btn" data-act="chat" aria-label="Bezárás">' + I.x + '</button></header>' +
+      '<div class="chat-body" id="chatbody" aria-live="polite">' + S.chatMsgs.map(function (m) {
+        return '<div class="msg ' + m.from + '"><div class="bubble">' + esc(m.t) + '</div>' + (m.go ? '<div class="msg-links">' + m.go.map(function (g) { return '<a href="' + GO[g][0] + '" class="chip-link">' + GO[g][1] + ' →</a>'; }).join('') + '</div>' : '') + '</div>';
+      }).join('') + (S.chatTyping ? '<div class="msg bot"><div class="bubble typing"><span></span><span></span><span></span></div></div>' : '') + '</div>' +
+      (!S.chatTyping && last.chips ? '<div class="chat-chips">' + last.chips.map(function (c) { return '<button type="button" class="chip-btn" data-act="chatq" data-q="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' : '') +
+      '<form class="chat-f" data-form="chat"><label class="sr-only" for="chatin">Üzenet</label><input id="chatin" class="input" autocomplete="off" placeholder="Írd ide a kérdésed…" value="' + esc(S.chatDraft) + '"><button type="submit" class="btn btn-primary" aria-label="Küldés" style="padding:0 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></form></section>';
+  }
+  function chatSend(q) {
+    q = (q || '').trim(); if (!q || S.chatTyping) return;
+    S.chatMsgs.push({ from: 'me', t: q }); S.chatDraft = ''; S.chatTyping = true; render();
+    setTimeout(function () {
+      var a = /^igen, adjuk at$/.test(norm(q).trim()) ? { handoff: true } : botAnswer(q);
+      if (a.handoff) S.chatMsgs.push({ from: 'bot', t: 'Átadtam a beszélgetést egy munkatársunknak. Munkaidőben (H–P 9–18) általában egy órán belül válaszol, itt és e-mailben is. Sürgős esetben írj a maskoffmodels@gmail.com címre.', chips: ['Mikor kell fizetni?', 'Hogyan töltöm le a fotóimat?'] });
+      else S.chatMsgs.push({ from: 'bot', t: a.t, go: a.go, chips: a.chips || ['Van még kérdésem', 'Beszélnék egy munkatárssal'] });
+      S.chatTyping = false; render();
+    }, 650 + Math.min(900, q.length * 12));
+  }
+
   /* ---------- render ---------- */
   var root = document.getElementById('app');
   function render() {
     var r = route(), body;
-    if (r === 'login') { document.title = 'Belépés · MASKOFF Models'; root.innerHTML = vLogin() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : ''); return; }
+    if (r === 'login') { document.title = 'Belépés · MASKOFF Models'; root.innerHTML = vLogin() + vChat(r) + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : ''); return; }
     var V = { 'm/home': vHome, 'm/shoots': vShoots, 'm/castings': vCastings, 'm/inquiries': vInquiries, 'm/photos': vPhotos, 'm/profile': vProfile, 'm/badge': vBadge, 'm/payments': vPayments, 'm/account': vAccount, 'a/overview': vOverview, 'a/finance': vFinance, 'a/import': vImport };
     if (!V[r]) { location.hash = '#/login'; return; }
     document.title = (TITLES[r] || 'MASKOFF') + ' · MASKOFF Models';
     var focusId = document.activeElement && document.activeElement.id, selS = document.activeElement && document.activeElement.selectionStart;
-    root.innerHTML = shell(r, V[r]()) + vModal() + vLightbox() + (S.drawer ? vDrawer() : '') + (S.inq ? vInqDrawer() : '') + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
+    root.innerHTML = shell(r, V[r]()) + vModal() + vLightbox() + (S.drawer ? vDrawer() : '') + (S.inq ? vInqDrawer() : '') + vChat(r) + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
+    var cb = document.getElementById('chatbody'); if (cb) cb.scrollTop = cb.scrollHeight;
     if (focusId) { var el = document.getElementById(focusId); if (el) { el.focus(); try { if (selS != null) el.setSelectionRange(selS, selS); } catch (e) {} } }
   }
   window.addEventListener('hashchange', function () { S.bell = false; S.modal = null; S.lightbox = null; S.drawer = null; S.inq = null; render(); window.scrollTo(0, 0); });
@@ -678,6 +764,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
       case 'closemodal': set({ modal: null }); break;
       case 'confirmbook': S.modal = null; toast(S.pay === 'card' ? 'Átirányítás a biztonságos kártyás fizetéshez…' : 'Átirányítás a Klarnához…'); break;
       case 'apply': var on = !S.applied[a.dataset.id]; S.applied[a.dataset.id] = on; store.set('applied', S.applied); toast(on ? 'Jelentkezésedet elküldtük.' : 'Jelentkezésedet visszavontad.'); break;
+      case 'chat': S.chat = !S.chat; render(); if (S.chat) { var ci = document.getElementById('chatin'); if (ci && window.innerWidth > 640) ci.focus(); } break;
+      case 'chatq': if (a.dataset.q === 'Van még kérdésem') { S.chatMsgs.push({ from: 'bot', t: 'Írd be nyugodtan, miben segíthetek.', chips: CHIPS }); render(); } else chatSend(a.dataset.q); break;
       case 'inqf': set({ inqFilter: a.dataset.v }); break;
       case 'inq': set({ inq: a.dataset.id }); break;
       case 'closeinq': set({ inq: null }); break;
@@ -717,17 +805,19 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (S.lightbox !== null || S.modal || S.drawer || S.bell || S.inq) set({ lightbox: null, modal: null, drawer: null, bell: false, inq: null }); }
+    if (e.key === 'Escape') { if (S.lightbox !== null || S.modal || S.drawer || S.bell || S.inq) set({ lightbox: null, modal: null, drawer: null, bell: false, inq: null }); else if (S.chat) set({ chat: false }); }
     if (S.lightbox !== null && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) set({ lightbox: (S.lightbox + (e.key === 'ArrowRight' ? 1 : PHOTOS.length - 1)) % PHOTOS.length });
     if (e.key === 'Enter' && e.target.matches && e.target.matches('tr[data-act="open"]')) set({ drawer: +e.target.dataset.id });
   });
   document.addEventListener('input', function (e) {
+    if (e.target.id === 'chatin') S.chatDraft = e.target.value;
     if (e.target.id === 'q') { S.q = e.target.value; render(); }
     if (e.target.id === 'paste') S.pasted = e.target.value;
   });
   document.addEventListener('submit', function (e) {
     var f = e.target.dataset.form; if (!f) return; e.preventDefault();
     if (f === 'login') { location.hash = S.loginRole === 'admin' ? '#/a/overview' : '#/m/home'; }
+    if (f === 'chat') { var ci = document.getElementById('chatin'); chatSend(ci ? ci.value : ''); setTimeout(function () { var c2 = document.getElementById('chatin'); if (c2) c2.focus(); }, 0); return; }
     if (f === 'profile') toast('Adatlap mentve. Jóváhagyás után frissül a profilod.');
   });
   render();
