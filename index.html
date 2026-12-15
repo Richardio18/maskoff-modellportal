@@ -276,6 +276,13 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 .cap .bar div{height:100%;background:var(--accent)}
 .paste{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.7;min-height:180px;white-space:pre;overflow:auto}
 
+.inq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;width:100%;padding:18px 20px;color:inherit;font:inherit;cursor:pointer;transition:border-color .15s}
+.inq:hover{border-color:var(--line-2)}
+.inq-fee{text-align:right}
+@media (max-width:640px){.inq{grid-template-columns:auto minmax(0,1fr);padding:16px}.inq-fee{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}}
+@media (max-width:1023px){.tabbar a{font-size:10px}}
+@media (max-width:640px){.role-switch button{font-size:13px;padding:0 10px!important;white-space:nowrap}}
+
 </style>
 </head>
 <body>
@@ -307,6 +314,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     x: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     out: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>',
     search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+    mail: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
     more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'
   };
 
@@ -325,12 +333,18 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   ];
   var CASTINGS = [
     { id: 'c1', day: 20, mon: 'dec', title: 'Nyitott casting', meta: 'Studio by MASKOFF · 14:00–18:00', tag: 'Casting' },
-    { id: 'c2', day: 10, mon: 'jan', title: 'Téli divatkampány', meta: 'Budapest · női modellek, 168 cm felett · fizetett munka', tag: 'Munka' },
-    { id: 'c3', day: 18, mon: 'jan', title: 'Szépségápolási influenszer kampány', meta: 'Social media · 3 rövid videó', tag: 'Influenszer' },
+    { id: 'c2', day: 25, mon: 'jan', title: 'Influenszer casting', meta: 'Studio by MASKOFF · 15:00–18:00 · kamerateszt', tag: 'Casting' },
     { id: 'c4', day: 1, mon: 'feb', title: 'Kifutó próba a tavaszi bemutatóra', meta: 'Budapest · tapasztalat nem feltétel', tag: 'Kifutó' }
   ];
+  var INQ = [
+    { id: 'i1', day: 14, mon: 'jan', title: 'Reklámkampány – tavaszi kollekció', client: 'Ruházati márka', type: 'Fotózás', place: 'Budapest, stúdió', time: '1 nap, 9:00–17:00', fee: 60000, received: 'ma 18:40', desc: 'Online és közösségimédia-kampány a tavaszi kollekcióhoz. 3–4 szett, a ruhákat és a sminket az ügyfél biztosítja.', status: 'new' },
+    { id: 'i2', day: 10, mon: 'jan', title: 'Téli divatkampány', client: 'Divatwebshop', type: 'Fotózás', place: 'Budapest, külső helyszín', time: 'fél nap, 10:00–14:00', fee: 45000, received: 'tegnap', desc: 'Téli kabátkollekció fotózása utcai helyszínen. 168 cm feletti női modellt keresnek.', status: 'new' },
+    { id: 'i3', day: 18, mon: 'jan', title: 'Szépségápolási influenszer kampány', client: 'Kozmetikai márka', type: 'Social media', place: 'Otthonról', time: '3 rövid videó, 2 héten belül', fee: 90000, received: 'december 9.', desc: '3 db 15–30 másodperces videó a saját Instagram- és TikTok-fiókodra, a termékeket postán küldik.', status: 'accepted' },
+    { id: 'i4', day: 12, mon: 'dec', title: 'Katalógusfotózás', client: 'Cipőmárka', type: 'Fotózás', place: 'Győr', time: '1 nap', fee: 40000, received: 'november 30.', desc: 'Lábbeli-katalógus fotózása, utazás saját költségen.', status: 'declined' }
+  ];
+  var INQ_ST = { 'new': ['Új', 'ok'], asked: ['Kérdésre vár', 'warn'], accepted: ['Elfogadva', ''], declined: ['Elutasítva', 'bad'] };
   var NOTIFS = [
-    { t: 'Új munkaajánlat: reklámkampány', m: 'Budapest · ma 18:40', go: '#/m/castings' },
+    { t: 'Új megkeresés: reklámkampány a tavaszi kollekcióhoz', m: 'Budapest · ma 18:40', go: '#/m/inquiries' },
     { t: 'Új casting: december 20., nyitott casting', m: 'tegnap', go: '#/m/castings' },
     { t: 'Elkészültek a fotóid – 13 kép letölthető', m: 'december 8.', go: '#/m/photos' },
     { t: 'Az Arany badge-ed március 11-én lejár', m: 'december 11.', go: '#/m/badge' }
@@ -361,6 +375,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 
   /* ---------- state ---------- */
   var S = {
+    inqSt: store.get('inqSt', {}), inq: null, inqFilter: 'open',
     avail: store.get('avail', true), read: store.get('read', false), applied: store.get('applied', { c2: true }),
     shoot: 's2', pkg: 'opt', tier: 'arany', dur: '6', pay: 'card', bell: false, modal: null, lightbox: null,
     stage: null, q: '', drawer: null, pasted: SAMPLE_TSV, preview: null, imported: false, toast: null
@@ -372,12 +387,15 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   /* ---------- routing ---------- */
   function route() { var h = location.hash.replace(/^#\/?/, ''); return h || 'login'; }
   var MODEL_NAV = [
-    { r: 'm/home', l: 'Áttekintés', i: 'home' }, { r: 'm/shoots', l: 'Fotózások', i: 'cam' }, { r: 'm/castings', l: 'Castingok', i: 'star' },
+    { r: 'm/home', l: 'Áttekintés', i: 'home' }, { r: 'm/inquiries', l: 'Megkeresések', i: 'mail' }, { r: 'm/shoots', l: 'Fotózások', i: 'cam' }, { r: 'm/castings', l: 'Castingok', i: 'star' },
     { r: 'm/photos', l: 'Fotóim', i: 'img' }, { r: 'm/profile', l: 'Adatlapom', i: 'user' }, { r: 'm/badge', l: 'Badge', i: 'badge' }, { r: 'm/payments', l: 'Befizetések', i: 'card' }
   ];
-  var MODEL_TABS = [{ r: 'm/home', l: 'Főoldal', i: 'home' }, { r: 'm/shoots', l: 'Fotózás', i: 'cam' }, { r: 'm/castings', l: 'Casting', i: 'star' }, { r: 'm/photos', l: 'Fotók', i: 'img' }, { r: 'm/account', l: 'Fiók', i: 'more' }];
+  var MODEL_TABS = [{ r: 'm/home', l: 'Főoldal', i: 'home' }, { r: 'm/inquiries', l: 'Megkeresés', i: 'mail' }, { r: 'm/shoots', l: 'Fotózás', i: 'cam' }, { r: 'm/castings', l: 'Casting', i: 'star' }, { r: 'm/photos', l: 'Fotók', i: 'img' }, { r: 'm/account', l: 'Fiók', i: 'more' }];
   var ADMIN_NAV = [{ r: 'a/overview', l: 'Modellek helyzete', s: 'Modellek', i: 'grid' }, { r: 'a/finance', l: 'Pénzügy és fotózások', s: 'Pénzügy', i: 'money' }, { r: 'a/import', l: 'Import Sheetsből', s: 'Import', i: 'upload' }];
-  var TITLES = { 'm/home': 'Áttekintés', 'm/shoots': 'Fotózások', 'm/castings': 'Castingok és munkák', 'm/photos': 'Fotóim', 'm/profile': 'Modelladatlap', 'm/badge': 'Badge', 'm/payments': 'Befizetések', 'm/account': 'Fiókom', 'a/overview': 'Modellek helyzete', 'a/finance': 'Pénzügy és fotózások', 'a/import': 'Import Google Sheetsből' };
+  var TITLES = { 'm/home': 'Áttekintés', 'm/shoots': 'Fotózások', 'm/castings': 'Castingok', 'm/inquiries': 'Megkeresések', 'm/photos': 'Fotóim', 'm/profile': 'Modelladatlap', 'm/badge': 'Badge', 'm/payments': 'Befizetések', 'm/account': 'Fiókom', 'a/overview': 'Modellek helyzete', 'a/finance': 'Pénzügy és fotózások', 'a/import': 'Import Google Sheetsből' };
+
+  function inqStatus(q) { return S.inqSt[q.id] || q.status; }
+  function newInq() { return INQ.filter(function (q) { return inqStatus(q) === 'new'; }).length; }
 
   /* ---------- views: login ---------- */
   function vLogin() {
@@ -404,7 +422,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     var unread = S.read ? 0 : 3;
     var side = '<aside class="sidebar" aria-label="Fő menü"><a class="wordmark" href="#/' + (isAdmin ? 'a/overview' : 'm/home') + '">MASKOFF <b>MODELS</b></a>' +
       (isAdmin ? '<div class="side-label">Admin</div>' : '') +
-      nav.map(function (n) { return '<a class="nav-item' + (r === n.r ? ' on' : '') + '" href="#/' + n.r + '"' + (r === n.r ? ' aria-current="page"' : '') + '>' + I[n.i] + n.l + (n.r === 'm/castings' ? '<span class="count">2 új</span>' : '') + '</a>'; }).join('') +
+      nav.map(function (n) { return '<a class="nav-item' + (r === n.r ? ' on' : '') + '" href="#/' + n.r + '"' + (r === n.r ? ' aria-current="page"' : '') + '>' + I[n.i] + n.l + (n.r === 'm/inquiries' && newInq() ? '<span class="count">' + newInq() + ' új</span>' : '') + '</a>'; }).join('') +
       '<div class="side-foot">' + (isAdmin
         ? '<div class="me"><span class="avatar-txt">AD</span><div><div class="n">Admin</div><div class="s">MASKOFF Models</div></div></div>'
         : '<button type="button" class="avail' + (S.avail ? ' on' : '') + '" data-act="avail" style="padding:12px 14px"><span><span class="t" style="font-size:14px">' + (S.avail ? 'Elérhető vagyok' : 'Nem vállalok munkát') + '</span></span><span class="switch' + (S.avail ? ' on' : '') + '"></span></button>' +
@@ -428,21 +446,22 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   /* ---------- model pages ---------- */
   function vHome() {
     var views = [38, 52, 45, 70, 60, 88, 100], days = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'];
-    var applied = CASTINGS.filter(function (c) { return S.applied[c.id]; });
+    var applied = CASTINGS.filter(function (c) { return S.applied[c.id]; }).map(function (c) { return { day: c.day, mon: c.mon, title: c.title, meta: c.meta, note: 'Jelentkeztél a castingra' }; })
+      .concat(INQ.filter(function (q) { return inqStatus(q) === 'accepted'; }).map(function (q) { return { day: q.day, mon: q.mon, title: q.title, meta: q.client + ' · ' + q.place, note: 'Elfogadott megkeresés · ' + ft(q.fee) }; }));
     return '<div class="stack" style="gap:24px">' +
       '<div class="row between wrap" style="gap:16px"><div class="hello"><img src="' + PH.av + '" alt=""><div><h1>Szia, Petra!</h1><p class="muted small" style="margin-top:4px">Influenszer · <span class="gold">Arany badge</span> · fent az oldalon</p></div></div>' +
       '<a class="btn" href="https://maskoffmodels.com/models/modell-3" target="_blank" rel="noopener">Nyilvános profilom ↗</a></div>' +
       '<button type="button" class="avail hide-d' + (S.avail ? ' on' : '') + '" data-act="avail"><span><div class="t">' + (S.avail ? 'Elérhető vagyok' : 'Jelenleg nem vállalok munkát') + '</div><div class="s">' + (S.avail ? 'Látszol a modellkeresőben, kaphatsz megkeresést' : 'A profilod „nem elérhető” jelzést kap') + '</div></span><span class="switch' + (S.avail ? ' on' : '') + '"></span></button>' +
       '<div class="home-grid"><div class="stack">' +
       '<div class="grid g3"><div class="card"><div class="stat-label">Egyenleg</div><div class="stat-value">0 Ft</div><div class="small muted" style="margin-top:4px">A csomagod ki van fizetve</div></div>' +
-      '<div class="card"><div class="stat-label">Foglalási megkeresések</div><div class="stat-value">2 <span class="small accent">új</span></div><div class="small muted" style="margin-top:4px">A postaládádba is megérkeztek</div></div>' +
+      '<a class="card" href="#/m/inquiries" style="text-decoration:none"><div class="stat-label">Megkeresések</div><div class="stat-value">' + newInq() + ' <span class="small accent">új</span></div><div class="small muted" style="margin-top:4px">Válaszolj rájuk a Megkeresések fülön</div></a>' +
       '<div class="card"><div class="stat-label">Badge</div><div class="stat-value gold">Arany</div><div class="small muted" style="margin-top:4px">Lejár: március 11. · <a href="#/m/badge" class="text-2">Megújítás</a></div></div></div>' +
       '<section class="card"><div class="card-h"><h2>Profilmegtekintések</h2><span class="xs muted">utolsó 7 nap</span></div><div class="row" style="align-items:baseline;gap:12px"><span style="font-size:40px;font-weight:600;line-height:1">412</span><span class="small accent">+18% az előző héthez</span></div>' +
       '<div class="bars" aria-hidden="true">' + views.map(function (v, i) { return '<div class="' + (i === 6 ? 'hi' : '') + '" style="height:' + v + '%"></div>'; }).join('') + '</div><div class="bar-labels">' + days.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div></section>' +
       '<section class="card"><div class="card-h"><h2>Nyilvános profilod linkje</h2></div><div class="linkbox"><span>maskoffmodels.com/models/modell-3</span><button type="button" class="btn btn-light btn-sm" data-act="copy">' + (S.copied ? 'Másolva' : 'Link másolása') + '</button></div></section>' +
       '</div><div class="stack">' +
       '<section class="card"><div class="card-h"><h2>Közelgő</h2><a href="#/m/castings" class="xs muted">Mind</a></div><div class="divider-list">' +
-      (applied.length ? applied.map(function (c) { return '<div class="next-item"><div class="date-box"><div class="d">' + c.day + '</div><div class="m">' + c.mon + '</div></div><div><div style="font-size:14px;font-weight:500">' + esc(c.title) + '</div><div class="xs muted" style="margin-top:3px">' + esc(c.meta) + '</div><div class="xs accent" style="margin-top:6px">Jelentkeztél</div></div></div>'; }).join('') : '<p class="small muted" style="padding:14px 0">Nincs közelgő eseményed. <a href="#/m/castings">Castingok böngészése</a></p>') +
+      (applied.length ? applied.map(function (c) { return '<div class="next-item"><div class="date-box"><div class="d">' + c.day + '</div><div class="m">' + c.mon + '</div></div><div><div style="font-size:14px;font-weight:500">' + esc(c.title) + '</div><div class="xs muted" style="margin-top:3px">' + esc(c.meta) + '</div><div class="xs accent" style="margin-top:6px">' + c.note + '</div></div></div>'; }).join('') : '<p class="small muted" style="padding:14px 0">Nincs közelgő eseményed. <a href="#/m/castings">Castingok böngészése</a></p>') +
       '</div></section>' +
       '<section class="card"><div class="card-h"><h2>Legutóbbi értesítések</h2></div>' + NOTIFS.slice(0, 3).map(function (n, i) { return '<a class="notif' + (!S.read ? ' unread' : '') + '" href="' + n.go + '" style="text-decoration:none"><span class="dot"></span><span><div class="t">' + esc(n.t) + '</div><div class="m">' + esc(n.m) + '</div></span></a>'; }).join('') + '</section>' +
       '</div></div></div>';
@@ -461,12 +480,38 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
       '<div class="sticky-sum"><div><div class="xs muted">Kiválasztva</div><div style="font-size:15px;font-weight:600;margin-top:2px">' + sh.date + ' · ' + pk.name + ' · ' + ft(pk.price) + '</div></div><button type="button" class="btn btn-primary" data-act="book">Foglalás · ' + ft(DEPOSIT) + ' foglaló</button></div>';
   }
   function vCastings() {
-    return '<div class="page-h"><div><h1>Castingok és munkák</h1><p>Jelentkezz azokra, amelyek érdekelnek. A MASKOFF csapata visszajelez.</p></div></div>' +
+    return '<div class="page-h"><div><h1>Castingok</h1><p>A MASKOFF nyitott castingjai. Jelentkezz, és visszaigazoljuk az időpontot. Az ügyfelek ajánlatait a <a href="#/m/inquiries">Megkeresések</a> fülön találod.</p></div></div>' +
       '<div class="divider-list">' + CASTINGS.map(function (c) {
         var on = !!S.applied[c.id];
         return '<div class="cast"><div class="date-box" style="width:60px"><div class="d">' + c.day + '</div><div class="m">' + c.mon + '</div></div><div style="min-width:0"><div style="font-size:16px;font-weight:500">' + esc(c.title) + '</div><div class="small muted" style="margin-top:4px">' + esc(c.meta) + '</div></div><span class="chip">' + c.tag + '</span>' +
           '<button type="button" class="btn ' + (on ? 'is-on' : 'btn-light') + '" data-act="apply" data-id="' + c.id + '" aria-pressed="' + on + '" style="min-width:150px">' + (on ? 'Jelentkeztél ✓' : 'Jelentkezem') + '</button></div>';
       }).join('') + '</div>';
+  }
+  function vInquiries() {
+    var tabs = [['open', 'Megválaszolandó'], ['accepted', 'Elfogadott'], ['all', 'Összes']];
+    var list = INQ.filter(function (q) { var st = inqStatus(q); return S.inqFilter === 'all' || (S.inqFilter === 'open' ? (st === 'new' || st === 'asked') : st === 'accepted'); });
+    return '<div class="page-h"><div><h1>Megkeresések</h1><p>Ügyfelek, akik a profilod alapján dolgoznának veled. Nézd meg a részleteket, és válaszolj: elfogadod, nem érdekel, vagy kérdezel.</p></div></div>' +
+      '<div class="role-switch" style="display:inline-grid;grid-template-columns:repeat(3,auto);margin-bottom:20px">' + tabs.map(function (t) { var on = S.inqFilter === t[0]; return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="inqf" data-v="' + t[0] + '" aria-pressed="' + on + '" style="padding:0 16px">' + t[1] + (t[0] === 'open' && newInq() ? ' · ' + newInq() : '') + '</button>'; }).join('') + '</div>' +
+      (list.length ? '<div class="stack" style="gap:10px">' + list.map(function (q) {
+        var st = INQ_ST[inqStatus(q)];
+        return '<button type="button" class="card inq" data-act="inq" data-id="' + q.id + '"><div class="date-box" style="width:60px"><div class="d">' + q.day + '</div><div class="m">' + q.mon + '</div></div>' +
+          '<div style="min-width:0;text-align:left"><div class="row wrap" style="gap:8px"><span style="font-size:16px;font-weight:600">' + esc(q.title) + '</span><span class="chip ' + st[1] + '">' + st[0] + '</span></div><div class="small muted" style="margin-top:4px">' + esc(q.client) + ' · ' + esc(q.type) + ' · ' + esc(q.place) + '</div><div class="xs muted" style="margin-top:4px">Érkezett: ' + esc(q.received) + '</div></div>' +
+          '<div class="inq-fee"><div class="xs muted">Díj</div><div style="font-size:18px;font-weight:600">' + ft(q.fee) + '</div></div></button>';
+      }).join('') + '</div>' : '<div class="card muted" style="text-align:center;padding:40px">Itt most nincs megkeresés.</div>');
+  }
+  function vInqDrawer() {
+    var q = INQ.filter(function (x) { return x.id === S.inq; })[0]; if (!q) return '';
+    var st = inqStatus(q), lab = INQ_ST[st];
+    var when = (q.mon === 'jan' ? 'Január ' : q.mon === 'dec' ? 'December ' : q.mon + ' ') + q.day + '.';
+    return '<div class="drawer-wrap" data-act="closeinq"><aside class="drawer" role="dialog" aria-label="' + esc(q.title) + '" data-stop="1"><div class="row between" style="align-items:flex-start"><div><span class="chip ' + lab[1] + '">' + lab[0] + '</span><h2 style="font-size:20px;margin-top:10px">' + esc(q.title) + '</h2><div class="small muted" style="margin-top:4px">' + esc(q.client) + '</div></div><button type="button" class="icon-btn" data-act="closeinq" aria-label="Bezárás">' + I.x + '</button></div>' +
+      '<div class="divider-list small">' + [['Időpont', when], ['Időtartam', q.time], ['Helyszín', q.place], ['Munka típusa', q.type], ['Díj', ft(q.fee)]].map(function (r) { return '<div class="row between" style="min-height:46px"><span class="muted">' + r[0] + '</span><span style="text-align:right;font-weight:' + (r[0] === 'Díj' ? '600' : '400') + '">' + esc(r[1]) + '</span></div>'; }).join('') + '</div>' +
+      '<div><div class="small muted" style="margin-bottom:6px">Leírás</div><p style="font-size:15px;line-height:1.6;color:var(--text-2)">' + esc(q.desc) + '</p></div>' +
+      (st === 'new' || st === 'asked' ? '<label class="field">Üzenet vagy kérdés (nem kötelező)<textarea class="textarea" id="inqmsg" placeholder="Pl. a megadott időpont jó, de 16:00-ig tudok maradni."></textarea></label>' +
+        '<div class="stack" style="gap:10px"><button type="button" class="btn btn-primary btn-block" data-act="inqyes" style="min-height:50px">Elfogadom</button><div class="grid g2 keep" style="gap:10px"><button type="button" class="btn" data-act="inqask">Kérdezek</button><button type="button" class="btn" data-act="inqno">Nem érdekel</button></div></div>' +
+        '<p class="xs muted" style="line-height:1.5">A válaszodat a MASKOFF csapata is látja, és segít egyeztetni az ügyféllel.</p>'
+        : st === 'accepted' ? '<div class="card" style="border-color:var(--accent)"><div style="font-weight:600">Elfogadtad ezt a megkeresést.</div><p class="small muted" style="margin-top:6px;line-height:1.5">A részleteket (pontos helyszín, kapcsolattartó) e-mailben küldjük a munka előtt.</p></div><button type="button" class="btn btn-ghost" data-act="inqreset">Mégsem tudom vállalni</button>'
+        : '<p class="small muted">Ezt a megkeresést elutasítottad.</p><button type="button" class="btn" data-act="inqreset">Mégis érdekel</button>') +
+      '</aside></div>';
   }
   function vPhotos() {
     return '<div class="page-h"><div><h1>Fotóim <span class="muted" style="font-weight:400">13</span></h1><p>Teljes felbontásban letölthetők. Kattints egy képre a nagyításhoz.</p></div><button type="button" class="btn" data-act="zip">' + I.dl + 'Összes letöltése (ZIP)</button></div>' +
@@ -602,21 +647,21 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   function render() {
     var r = route(), body;
     if (r === 'login') { document.title = 'Belépés · MASKOFF Models'; root.innerHTML = vLogin() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : ''); return; }
-    var V = { 'm/home': vHome, 'm/shoots': vShoots, 'm/castings': vCastings, 'm/photos': vPhotos, 'm/profile': vProfile, 'm/badge': vBadge, 'm/payments': vPayments, 'm/account': vAccount, 'a/overview': vOverview, 'a/finance': vFinance, 'a/import': vImport };
+    var V = { 'm/home': vHome, 'm/shoots': vShoots, 'm/castings': vCastings, 'm/inquiries': vInquiries, 'm/photos': vPhotos, 'm/profile': vProfile, 'm/badge': vBadge, 'm/payments': vPayments, 'm/account': vAccount, 'a/overview': vOverview, 'a/finance': vFinance, 'a/import': vImport };
     if (!V[r]) { location.hash = '#/login'; return; }
     document.title = (TITLES[r] || 'MASKOFF') + ' · MASKOFF Models';
     var focusId = document.activeElement && document.activeElement.id, selS = document.activeElement && document.activeElement.selectionStart;
-    root.innerHTML = shell(r, V[r]()) + vModal() + vLightbox() + (S.drawer ? vDrawer() : '') + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
+    root.innerHTML = shell(r, V[r]()) + vModal() + vLightbox() + (S.drawer ? vDrawer() : '') + (S.inq ? vInqDrawer() : '') + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
     if (focusId) { var el = document.getElementById(focusId); if (el) { el.focus(); try { if (selS != null) el.setSelectionRange(selS, selS); } catch (e) {} } }
   }
-  window.addEventListener('hashchange', function () { S.bell = false; S.modal = null; S.lightbox = null; S.drawer = null; render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () { S.bell = false; S.modal = null; S.lightbox = null; S.drawer = null; S.inq = null; render(); window.scrollTo(0, 0); });
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
     var stop = e.target.closest('[data-stop]'), a = e.target.closest('[data-act]');
     if (!a) { if (S.bell && !e.target.closest('.pop')) set({ bell: false }); return; }
     var act = a.dataset.act;
-    if (stop && (act === 'closemodal' || act === 'closelb' || act === 'closedrawer') && a.contains(stop)) return;
+    if (stop && (act === 'closemodal' || act === 'closelb' || act === 'closedrawer' || act === 'closeinq') && a.contains(stop)) return;
     switch (act) {
       case 'role': set({ loginRole: a.dataset.v }); break;
       case 'pw': var i = a.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; a.textContent = i.type === 'password' ? 'Mutat' : 'Elrejt'; break;
@@ -633,6 +678,14 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
       case 'closemodal': set({ modal: null }); break;
       case 'confirmbook': S.modal = null; toast(S.pay === 'card' ? 'Átirányítás a biztonságos kártyás fizetéshez…' : 'Átirányítás a Klarnához…'); break;
       case 'apply': var on = !S.applied[a.dataset.id]; S.applied[a.dataset.id] = on; store.set('applied', S.applied); toast(on ? 'Jelentkezésedet elküldtük.' : 'Jelentkezésedet visszavontad.'); break;
+      case 'inqf': set({ inqFilter: a.dataset.v }); break;
+      case 'inq': set({ inq: a.dataset.id }); break;
+      case 'closeinq': set({ inq: null }); break;
+      case 'inqyes': case 'inqask': case 'inqno': case 'inqreset':
+        var nst = { inqyes: 'accepted', inqask: 'asked', inqno: 'declined', inqreset: 'new' }[act], msg = document.getElementById('inqmsg');
+        if (act === 'inqask' && msg && !msg.value.trim()) { msg.focus(); toast('Írd be a kérdésedet.'); break; }
+        S.inqSt[S.inq] = nst; store.set('inqSt', S.inqSt); S.inq = null;
+        toast({ accepted: 'Elfogadtad. Az ügyfél és a MASKOFF értesítést kapott.', asked: 'A kérdésedet elküldtük.', declined: 'Jelezted, hogy nem érdekel.', 'new': 'Visszaállítva.' }[nst]); break;
       case 'lb': set({ lightbox: +a.dataset.i }); break;
       case 'closelb': set({ lightbox: null }); break;
       case 'prev': set({ lightbox: (S.lightbox + PHOTOS.length - 1) % PHOTOS.length }); break;
@@ -664,7 +717,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (S.lightbox !== null || S.modal || S.drawer || S.bell) set({ lightbox: null, modal: null, drawer: null, bell: false }); }
+    if (e.key === 'Escape') { if (S.lightbox !== null || S.modal || S.drawer || S.bell || S.inq) set({ lightbox: null, modal: null, drawer: null, bell: false, inq: null }); }
     if (S.lightbox !== null && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) set({ lightbox: (S.lightbox + (e.key === 'ArrowRight' ? 1 : PHOTOS.length - 1)) % PHOTOS.length });
     if (e.key === 'Enter' && e.target.matches && e.target.matches('tr[data-act="open"]')) set({ drawer: +e.target.dataset.id });
   });
