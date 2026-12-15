@@ -324,7 +324,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     { id: 'opt', name: 'Optimalizált', price: 145000, items: ['2 szett, ruhaváltással', '20 retusált portfóliókép', 'Profil a MASKOFF oldalán', 'Ajándék Arany badge 2 hónapra'], best: true },
     { id: 'prem', name: 'Prémium', price: 195000, items: ['3 szett, stylinggal', '30 retusált portfóliókép', 'Rövid videós tartalom', 'Kiemelt profil a modellkeresőben'] }
   ];
-  var DEPOSIT = 30000;
+  var DEPOSIT = 15000;
   var SHOOTS = [
     { id: 's1', day: 9, mon: 'jan', date: 'Január 9., szombat', time: '10:00', place: 'Studio by MASKOFF, 1211 Budapest, Mansfeld Péter u. 27.', free: 8 },
     { id: 's2', day: 16, mon: 'jan', date: 'Január 16., szombat', time: '11:30', place: 'Studio by MASKOFF, 1211 Budapest, Mansfeld Péter u. 27.', free: 12 },
@@ -358,19 +358,19 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   var STAGE_COUNTS = [4, 6, 9, 12, 5, 3, 31];
   var MODELS = [
     { id: 1, name: 'Popper Petra', email: 'petra@pelda.hu', cat: 'Influenszer', stage: 7, pkg: 'Optimalizált', price: 145000, paid: 145000, next: 'Badge lejár: március 11.', badge: 'Arany', shoot: 'Dec. 6. (kész)' },
-    { id: 2, name: 'Példa Anna', email: 'anna@pelda.hu', cat: 'Modell', stage: 3, pkg: 'Optimalizált', price: 145000, paid: 30000, next: 'Fizetési határidő: január 9.', badge: '', shoot: 'Jan. 16.' },
-    { id: 3, name: 'Példa Bence', email: 'bence@pelda.hu', cat: 'Modell', stage: 3, pkg: 'Alap', price: 85000, paid: 30000, next: 'Határidő lejárt: december 12.', late: true, badge: '', shoot: 'Jan. 9.' },
+    { id: 2, name: 'Példa Anna', email: 'anna@pelda.hu', cat: 'Modell', stage: 3, pkg: 'Optimalizált', price: 145000, paid: 15000, next: 'Fizetési határidő: január 15.', badge: '', shoot: 'Jan. 16.' },
+    { id: 3, name: 'Példa Bence', email: 'bence@pelda.hu', cat: 'Modell', stage: 3, pkg: 'Alap', price: 85000, paid: 15000, next: 'Határidő lejárt: december 12.', late: true, badge: '', shoot: 'Jan. 9.' },
     { id: 4, name: 'Példa Laura', email: 'laura@pelda.hu', cat: 'Modell', stage: 4, pkg: 'Alap', price: 85000, paid: 85000, next: 'Fotózás: január 16.', badge: '', shoot: 'Jan. 16.' },
-    { id: 5, name: 'Példa Dávid', email: 'david@pelda.hu', cat: 'Modell', stage: 2, pkg: 'Alap', price: 85000, paid: 20000, next: 'Még nem választott időpontot', late: true, badge: '', shoot: '' },
+    { id: 5, name: 'Példa Dávid', email: 'david@pelda.hu', cat: 'Modell', stage: 2, pkg: 'Alap', price: 85000, paid: 15000, next: 'Még nem választott időpontot', late: true, badge: '', shoot: '' },
     { id: 6, name: 'Példa Lili', email: 'lili@pelda.hu', cat: 'Influenszer', stage: 6, pkg: 'Prémium', price: 195000, paid: 195000, next: 'Képek feltöltése a fotóstól', badge: 'Ezüst', shoot: 'Dec. 6. (kész)' },
     { id: 7, name: 'Példa Noémi', email: 'noemi@pelda.hu', cat: 'Modell', stage: 5, pkg: 'Optimalizált', price: 145000, paid: 145000, next: 'Adatlap 40% · emlékeztető kiment', badge: 'Arany', shoot: 'Dec. 6. (kész)' },
     { id: 8, name: 'Példa Márk', email: 'mark@pelda.hu', cat: 'Modell', stage: 1, pkg: 'Alap', price: 85000, paid: 0, next: 'Foglaló a castingon nem érkezett', late: true, badge: '', shoot: '' },
     { id: 9, name: 'Példa Zoé', email: 'zoe@pelda.hu', cat: 'Influenszer', stage: 7, pkg: 'Optimalizált', price: 145000, paid: 145000, next: '2 új foglalási megkeresés', badge: 'Bronz', shoot: 'Nov. 22. (kész)' }
   ];
   var SAMPLE_TSV = 'Név\tE-mail\tTelefon\tMagasság\tCipő\tRuha\tKategória\tCsomag\tFoglaló\n' +
-    'Popper Petra\tpetra@pelda.hu\t+36 30 000 0000\t171\t40\tS\tInfluenszer\tOptimalizált\t30000\n' +
-    'Kovács Réka\treka@pelda.hu\t+36 20 000 0000\t172\t39\tS\tModell\tAlap\t30000\n' +
-    'Szabó Máté\tmate@pelda.hu\t+36 70 000 0000\t184\t44\tM\tModell\tPrémium\t30000\n' +
+    'Popper Petra\tpetra@pelda.hu\t+36 30 000 0000\t171\t40\tS\tInfluenszer\tOptimalizált\t15000\n' +
+    'Kovács Réka\treka@pelda.hu\t+36 20 000 0000\t172\t39\tS\tModell\tAlap\t15000\n' +
+    'Szabó Máté\tmate@pelda.hu\t+36 70 000 0000\t184\t44\tM\tModell\tPrémium\t15000\n' +
     'Tóth Dóra\t\t+36 30 000 0001\t168\t38\tXS\tModell\tAlap\t0';
 
   /* ---------- state ---------- */
@@ -468,7 +468,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   }
   function vShoots() {
     var sh = SHOOTS.filter(function (x) { return x.id === S.shoot; })[0], pk = PKGS.filter(function (x) { return x.id === S.pkg; })[0];
-    return '<div class="page-h"><div><h1>Fotózások</h1><p>Válassz csomagot és időpontot. A ' + ft(DEPOSIT) + ' foglalóval biztosítod a helyed, a többit a fotózás előtt 7 nappal kell rendezni.</p></div></div>' +
+    return '<div class="page-h"><div><h1>Fotózások</h1><p>Válassz csomagot és időpontot. A ' + ft(DEPOSIT) + ' foglalóval biztosítod a helyed. A csomag teljes díját legkésőbb a fotózás előtti napig kötelező rendezni.</p></div></div>' +
       '<div class="pkg-cards">' + PKGS.map(function (p) { return '<div class="pkg-card"' + (p.best ? ' style="border-color:var(--line-2)"' : '') + '><div class="row between"><span style="font-weight:600">' + p.name + '</span>' + (p.best ? '<span class="chip ok">Legnépszerűbb</span>' : '') + '</div><div class="p">' + ft(p.price) + '</div><ul>' + p.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>' +
       '<h2 style="font-size:18px;margin:32px 0 12px">Időpontok</h2><div class="stack" style="gap:10px">' +
       SHOOTS.map(function (s) {
@@ -549,7 +549,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
       '<button type="button" class="pay-opt' + (S.pay === 'klarna' ? ' on' : '') + '" data-act="pay" data-v="klarna"><span class="radio"></span><span style="flex:1"><div style="font-weight:600">3 kamatmentes részlet</div><div class="xs muted">' + ft(Math.ceil(total / 3)) + ' / részlet, 30 naponta</div></span><span class="klarna">Klarna.</span></button></div>';
   }
   function vPayments() {
-    var rows = [['2026. dec. 6.', 'Optimalizált csomag – foglaló', 'Készpénz, castingon', 30000], ['2026. nov. 29.', 'Optimalizált csomag – hátralék', 'Bankkártya', 115000], ['2026. dec. 6.', 'Arany badge, 2 hónap', 'Csomag ajándéka', 0]];
+    var rows = [['2026. nov. 22.', 'Optimalizált csomag – foglaló', 'Készpénz, castingon', 15000], ['2026. dec. 5.', 'Optimalizált csomag – hátralék', 'Bankkártya', 130000], ['2026. dec. 6.', 'Arany badge, 2 hónap', 'Csomag ajándéka', 0]];
     return '<div class="page-h"><div><h1>Befizetések</h1><p>Minden befizetésed és a hozzájuk tartozó számlák.</p></div></div>' +
       '<div class="grid g3" style="margin-bottom:20px"><div class="card"><div class="stat-label">Csomag ára</div><div class="stat-value">145 000 Ft</div></div><div class="card"><div class="stat-label">Befizetve</div><div class="stat-value">145 000 Ft</div></div><div class="card"><div class="stat-label">Hátralék</div><div class="stat-value accent">0 Ft</div></div></div>' +
       '<div class="table-wrap"><table class="t"><thead><tr><th scope="col">Dátum</th><th scope="col">Tétel</th><th scope="col">Fizetési mód</th><th scope="col" class="num">Összeg</th><th scope="col">Számla</th></tr></thead><tbody>' +
@@ -632,7 +632,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     if (S.modal !== 'book') return '';
     var sh = SHOOTS.filter(function (x) { return x.id === S.shoot; })[0], pk = PKGS.filter(function (x) { return x.id === S.pkg; })[0];
     return '<div class="overlay" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-label="Foglalás" data-stop="1"><div class="modal-h"><h2 style="font-size:18px">Foglalás</h2><button type="button" class="icon-btn" data-act="closemodal" aria-label="Bezárás">' + I.x + '</button></div>' +
-      '<div class="stack" style="gap:10px"><div class="sum-row"><span>Időpont</span><b>' + sh.date + ', ' + sh.time + '</b></div><div class="sum-row"><span>Csomag</span><b>' + pk.name + ' · ' + ft(pk.price) + '</b></div><div class="sum-row"><span>Hátralék, a fotózás előtt 7 nappal</span><b>' + ft(pk.price - DEPOSIT) + '</b></div></div>' +
+      '<div class="stack" style="gap:10px"><div class="sum-row"><span>Időpont</span><b>' + sh.date + ', ' + sh.time + '</b></div><div class="sum-row"><span>Csomag</span><b>' + pk.name + ' · ' + ft(pk.price) + '</b></div><div class="sum-row"><span>Hátralék, legkésőbb a fotózás előtti napig</span><b>' + ft(pk.price - DEPOSIT) + '</b></div></div>' +
       vPay(DEPOSIT) + '<div class="sum-row" style="padding-top:12px;border-top:1px solid var(--line)"><span>Most fizetendő foglaló</span><b style="font-size:22px">' + ft(DEPOSIT) + '</b></div>' +
       '<button type="button" class="btn btn-primary btn-block" data-act="confirmbook" style="min-height:50px">' + (S.pay === 'card' ? 'Fizetés bankkártyával' : 'Tovább a Klarnához') + '</button><p class="xs muted" style="line-height:1.5">A foglaló a fotózás lemondásakor a szerződési feltételek szerint jár vissza.</p></div></div>';
   }
