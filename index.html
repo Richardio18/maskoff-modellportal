@@ -322,6 +322,12 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
 @media (max-width:700px){.opp{grid-template-columns:minmax(0,1fr);padding:16px}.opp-act{justify-content:space-between}.opp-act .btn{flex:1}}
 
+.cast-cta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pay-opt:disabled .radio{opacity:.4}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:700px){.cast-cta{grid-column:1/-1;align-items:stretch}.cast-cta .xs{text-align:left!important}}
+
 </style>
 </head>
 <body>
@@ -374,9 +380,9 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
     { id: 's4', day: 6, mon: 'feb', date: 'Február 6., szombat', time: '10:00', place: 'Studio by MASKOFF, 1211 Budapest, Mansfeld Péter u. 27.', free: 0 }
   ];
   var CASTINGS = [
-    { id: 'c1', day: 20, mon: 'dec', title: 'Nyitott casting', meta: 'Studio by MASKOFF · 14:00–18:00', tag: 'Casting' },
-    { id: 'c2', day: 25, mon: 'jan', title: 'Influenszer casting', meta: 'Studio by MASKOFF · 15:00–18:00 · kamerateszt', tag: 'Casting' },
-    { id: 'c4', day: 1, mon: 'feb', title: 'Kifutó próba a tavaszi bemutatóra', meta: 'Budapest · tapasztalat nem feltétel', tag: 'Kifutó' }
+    { id: 'c1', day: 20, mon: 'dec', title: 'Nyitott casting', meta: 'Studio by MASKOFF · 14:00–18:00', tag: 'Casting', modes: ['personal', 'online'], slots: ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30'] },
+    { id: 'c2', day: 25, mon: 'jan', title: 'Influenszer casting', meta: 'Studio by MASKOFF · 15:00–18:00 · kamerateszt', tag: 'Casting', modes: ['personal', 'online'], slots: ['15:00', '15:30', '16:00', '16:30', '17:00', '17:30'] },
+    { id: 'c4', day: 1, mon: 'feb', title: 'Kifutó próba a tavaszi bemutatóra', meta: 'Budapest · tapasztalat nem feltétel', tag: 'Kifutó', modes: ['personal'], slots: ['10:00', '10:30', '11:00', '11:30'] }
   ];
   var INQ = [
     { id: 'i1', day: 14, mon: 'jan', title: 'Reklámkampány – tavaszi kollekció', client: 'Ruházati márka', type: 'Fotózás', place: 'Budapest, stúdió', time: '1 nap, 9:00–17:00', fee: 60000, received: 'ma 18:40', desc: 'Online és közösségimédia-kampány a tavaszi kollekcióhoz. 3–4 szett, a ruhákat és a sminket az ügyfél biztosítja.', status: 'new' },
@@ -391,6 +397,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
     { id: 'o4', type: 'Casting', title: 'Reklámfilm-casting 18–28 éves szereplőknek', group: 'Casting és statiszta munkák', loc: 'Budapest, Óbuda', when: 'Január 8.', pay: 'Díj a szereptől függ', posted: '3 napja', url: 'https://www.facebook.com/groups/' },
     { id: 'o5', type: 'Munka', title: 'Hostess munka céges rendezvényre', group: 'Rendezvény és hostess munkák', loc: 'Budapest, XIII. kerület', when: 'December 30., 18:00–24:00', pay: '4 000 Ft / óra', posted: '4 napja', url: 'https://www.facebook.com/groups/' }
   ];
+  var CMODE = { personal: { l: 'Személyes casting', s: 'Személyesen', d: 'Studio by MASKOFF, 1211 Budapest, Mansfeld Péter u. 27.' }, online: { l: 'Online casting', s: 'Online', d: 'Videóhívás. A linket e-mailben küldjük a casting előtt.' } };
   var INQ_ST = { 'new': ['Új', 'ok'], asked: ['Kérdésre vár', 'warn'], accepted: ['Elfogadva', ''], declined: ['Elutasítva', 'bad'] };
   var NOTIFS = [
     { t: 'Új megkeresés: reklámkampány a tavaszi kollekcióhoz', m: 'Budapest · ma 18:40', go: '#/m/inquiries' },
@@ -433,7 +440,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
     { k: ['foto', 'kep', 'letolt', 'galeria', 'zip', 'felbontas'], a: 'A fotóidat a Fotóim oldalon találod. Minden képet egyenként is letölthetsz teljes felbontásban, vagy egyben ZIP-ként. A képek a fotózás után pár napon belül kerülnek fel.', go: ['photos'] },
     { k: ['badge', 'arany', 'ezust', 'bronz', 'kiemel'], a: 'A badge előrébb hozza a profilodat a modellkeresőben. Bronz, Ezüst és Arany szint van, 2 hónaptól 2 évig. Lejárat előtt 7 nappal emlékeztetünk, utána a badge automatikusan lekerül.', go: ['badge'] },
     { k: ['munkalehetoseg', 'facebook', 'csoport', 'allas', 'hirdetes'], a: 'A Munkalehetőségek oldalon gyűjtjük össze neked a Facebook-csoportokban talált munkákat és castingokat. A jelentkezés az eredeti bejegyzésnél, a hirdetőnél történik. Ami érdekel, azt elmentheted.', go: ['jobs'] },
-    { k: ['casting', 'jelentkez'], a: 'A MASKOFF castingjait a Castingok oldalon látod. Egy gombnyomással jelentkezhetsz, és visszaigazoljuk az időpontot.', go: ['cast'] },
+    { k: ['casting', 'jelentkez', 'online', 'szemelyes', 'videohivas'], a: 'A MASKOFF castingjait a Castingok oldalon látod. Jelentkezésnél kiválasztod, hogy személyesen jössz a stúdióba, vagy online, videóhívásban veszel részt, és hogy melyik időpontban. Online castingnál a linket e-mailben küldjük előtte. A kifutó próba csak személyesen lehetséges.', go: ['cast'] },
     { k: ['megkereses', 'munka', 'ajanlat', 'ugyfel', 'dij', 'elfogad'], a: 'Az ügyfelek ajánlatai a Megkeresések fülön vannak. Mindegyiknél látod a díjat és a részleteket, és ott tudod elfogadni, elutasítani vagy kérdezni.', go: ['inq'] },
     { k: ['adatlap', 'meret', 'magassag', 'profil', 'modosit adat', 'bemutatkoz'], a: 'Az adataidat az Adatlapom oldalon tudod módosítani. Mentés után a MASKOFF jóváhagyja, és utána frissül a nyilvános profilod.', go: ['prof'] },
     { k: ['szamla', 'invoice', 'pdf'], a: 'A számláidat a Befizetések oldalon találod, minden befizetés mellett letölthető PDF-ben.', go: ['pay'] },
@@ -463,6 +470,8 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
     shoot: 's2', pkg: 'opt', tier: 'arany', dur: '6', pay: 'card', bell: false, modal: null, lightbox: null,
     stage: null, q: '', drawer: null, pasted: SAMPLE_TSV, preview: null, imported: false, toast: null
   };
+  Object.keys(S.applied).forEach(function (k) { var c = CASTINGS.filter(function (x) { return x.id === k; })[0]; if (!c || !S.applied[k]) { delete S.applied[k]; return; } if (S.applied[k] === true) S.applied[k] = { mode: 'personal', slot: c.slots[0] }; });
+  S.castMode = 'personal'; S.castSlot = null; S.castId = null;
   function set(p) { for (var k in p) S[k] = p[k]; render(); }
   var toastTimer;
   function toast(msg) { S.toast = msg; render(); clearTimeout(toastTimer); toastTimer = setTimeout(function () { S.toast = null; render(); }, 2600); }
@@ -529,7 +538,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   /* ---------- model pages ---------- */
   function vHome() {
     var views = [38, 52, 45, 70, 60, 88, 100], days = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'];
-    var applied = CASTINGS.filter(function (c) { return S.applied[c.id]; }).map(function (c) { return { day: c.day, mon: c.mon, title: c.title, meta: c.meta, note: 'Jelentkeztél a castingra' }; })
+    var applied = CASTINGS.filter(function (c) { return S.applied[c.id]; }).map(function (c) { var ap = S.applied[c.id]; return { day: c.day, mon: c.mon, title: c.title, meta: c.meta, note: CMODE[ap.mode].l + ' · ' + ap.slot }; })
       .concat(INQ.filter(function (q) { return inqStatus(q) === 'accepted'; }).map(function (q) { return { day: q.day, mon: q.mon, title: q.title, meta: q.client + ' · ' + q.place, note: 'Elfogadott megkeresés · ' + ft(q.fee) }; }));
     return '<div class="stack" style="gap:24px">' +
       '<div class="row between wrap" style="gap:16px"><div class="hello"><img src="' + PH.av + '" alt=""><div><h1>Szia, Petra!</h1><p class="muted small" style="margin-top:4px">Influenszer · <span class="gold">Arany badge</span> · aktív az oldalon</p></div></div>' +
@@ -563,11 +572,12 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       '<div class="sticky-sum"><div><div class="xs muted">Kiválasztva</div><div style="font-size:15px;font-weight:600;margin-top:2px">' + sh.date + ' · ' + pk.name + ' · ' + ft(pk.price) + '</div></div><button type="button" class="btn btn-primary" data-act="book">Foglalás · ' + ft(DEPOSIT) + ' foglaló</button></div>';
   }
   function vCastings() {
-    return '<div class="page-h"><div><h1>Castingok</h1><p>A MASKOFF nyitott castingjai. Jelentkezz, és visszaigazoljuk az időpontot. Az ügyfelek ajánlatait a <a href="#/m/inquiries">Megkeresések</a> fülön találod.</p></div><a class="btn" href="#/m/jobs">' + I.brief + 'Munkalehetőségek · ' + OPPS_count() + '</a></div>' +
+    return '<div class="page-h"><div><h1>Castingok</h1><p>A MASKOFF nyitott castingjai. Jelentkezésnél választhatsz: személyesen jössz el, vagy online, videóhívásban veszel részt. Az ügyfelek ajánlatait a <a href="#/m/inquiries">Megkeresések</a> fülön találod.</p></div><a class="btn" href="#/m/jobs">' + I.brief + 'Munkalehetőségek · ' + OPPS_count() + '</a></div>' +
       '<div class="divider-list">' + CASTINGS.map(function (c) {
-        var on = !!S.applied[c.id];
+        var ap = S.applied[c.id], on = !!ap;
         return '<div class="cast"><div class="date-box" style="width:60px"><div class="d">' + c.day + '</div><div class="m">' + c.mon + '</div></div><div style="min-width:0"><div style="font-size:16px;font-weight:500">' + esc(c.title) + '</div><div class="small muted" style="margin-top:4px">' + esc(c.meta) + '</div></div><span class="chip">' + c.tag + '</span>' +
-          '<button type="button" class="btn ' + (on ? 'is-on' : 'btn-light') + '" data-act="apply" data-id="' + c.id + '" aria-pressed="' + on + '" style="min-width:150px">' + (on ? 'Jelentkeztél ✓' : 'Jelentkezem') + '</button></div>';
+          '<div class="cast-cta">' + (on ? '<div class="xs accent" style="text-align:right">Jelentkeztél · ' + CMODE[ap.mode].s + ', ' + ap.slot + '</div>' : '<div class="xs muted" style="text-align:right">' + (c.modes.length > 1 ? 'Személyesen vagy online' : 'Csak személyesen') + '</div>') +
+          '<button type="button" class="btn ' + (on ? 'is-on' : 'btn-light') + '" data-act="apply" data-id="' + c.id + '" style="min-width:150px">' + (on ? 'Módosítás' : 'Jelentkezem') + '</button></div></div>';
       }).join('') + '</div>';
   }
   function vInquiries() {
@@ -742,7 +752,21 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   }
 
   /* ---------- overlays ---------- */
+  function vCastModal() {
+    var c = CASTINGS.filter(function (x) { return x.id === S.castId; })[0]; if (!c) return '';
+    var ap = S.applied[c.id], mode = S.castMode, slot = S.castSlot;
+    return '<div class="overlay" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-label="Jelentkezés castingra" data-stop="1"><div class="modal-h"><div><div class="xs muted">' + (c.mon === 'dec' ? 'December ' : c.mon === 'jan' ? 'Január ' : 'Február ') + c.day + '.</div><h2 style="font-size:18px;margin-top:2px">' + esc(c.title) + '</h2></div><button type="button" class="icon-btn" data-act="closemodal" aria-label="Bezárás">' + I.x + '</button></div>' +
+      '<div class="stack" style="gap:8px"><div class="small text-2">Hogyan veszel részt?</div>' + ['personal', 'online'].map(function (m) {
+        var ok = c.modes.indexOf(m) >= 0, on = mode === m;
+        return '<button type="button" class="pay-opt' + (on ? ' on' : '') + '" data-act="cmode" data-v="' + m + '"' + (ok ? '' : ' disabled style="opacity:.45;cursor:not-allowed"') + ' aria-pressed="' + on + '"><span class="radio"></span><span style="flex:1"><div style="font-weight:600">' + CMODE[m].l + '</div><div class="xs muted" style="line-height:1.45;margin-top:2px">' + (ok ? CMODE[m].d : 'Ennél a castingnál nem elérhető') + '</div></span>' + (m === 'online' ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>') + '</button>';
+      }).join('') + '</div>' +
+      '<div class="stack" style="gap:8px"><div class="small text-2">Válassz időpontot</div><div class="slots">' + c.slots.map(function (t) { var on = slot === t; return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="cslot" data-v="' + t + '" aria-pressed="' + on + '" style="min-height:44px;align-items:center"><span class="p">' + t + '</span></button>'; }).join('') + '</div></div>' +
+      (mode === 'online' ? '<p class="xs muted" style="line-height:1.5">Online castingnál stabil internet, jó fény és egy semleges háttér kell. A videóhívás linkjét a casting előtti napon küldjük.</p>' : '<p class="xs muted" style="line-height:1.5">Hozz magaddal egy személyi igazolványt. Sminkmentesen, testhez simuló, egyszínű ruhában érkezz.</p>') +
+      '<button type="button" class="btn btn-primary btn-block" data-act="castok" style="min-height:50px"' + (slot ? '' : ' disabled') + '>' + (slot ? (ap ? 'Módosítás mentése' : 'Jelentkezem') + ' · ' + CMODE[mode].s.toLowerCase() + ', ' + slot : 'Válassz időpontot') + '</button>' +
+      (ap ? '<button type="button" class="btn btn-ghost btn-block" data-act="castcancel">Jelentkezés visszavonása</button>' : '') + '</div></div>';
+  }
   function vModal() {
+    if (S.modal === 'cast') return vCastModal();
     if (S.modal !== 'book') return '';
     var sh = SHOOTS.filter(function (x) { return x.id === S.shoot; })[0], pk = PKGS.filter(function (x) { return x.id === S.pkg; })[0];
     return '<div class="overlay" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-label="Foglalás" data-stop="1"><div class="modal-h"><h2 style="font-size:18px">Foglalás</h2><button type="button" class="icon-btn" data-act="closemodal" aria-label="Bezárás">' + I.x + '</button></div>' +
@@ -815,7 +839,13 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       case 'book': set({ modal: 'book' }); break;
       case 'closemodal': set({ modal: null }); break;
       case 'confirmbook': S.modal = null; toast(S.pay === 'card' ? 'Átirányítás a biztonságos kártyás fizetéshez…' : 'Átirányítás a Klarnához…'); break;
-      case 'apply': var on = !S.applied[a.dataset.id]; S.applied[a.dataset.id] = on; store.set('applied', S.applied); toast(on ? 'Jelentkezésedet elküldtük.' : 'Jelentkezésedet visszavontad.'); break;
+      case 'apply': var cc = CASTINGS.filter(function (x) { return x.id === a.dataset.id; })[0], cur = S.applied[cc.id];
+        set({ modal: 'cast', castId: cc.id, castMode: cur ? cur.mode : cc.modes[0], castSlot: cur ? cur.slot : null }); break;
+      case 'cmode': set({ castMode: a.dataset.v }); break;
+      case 'cslot': set({ castSlot: a.dataset.v }); break;
+      case 'castok': if (!S.castSlot) break; var was = !!S.applied[S.castId]; S.applied[S.castId] = { mode: S.castMode, slot: S.castSlot }; store.set('applied', S.applied); S.modal = null;
+        toast((was ? 'Módosítva: ' : 'Jelentkeztél: ') + CMODE[S.castMode].l.toLowerCase() + ', ' + S.castSlot + '. Visszaigazolást e-mailben küldünk.'); break;
+      case 'castcancel': delete S.applied[S.castId]; store.set('applied', S.applied); S.modal = null; toast('Jelentkezésedet visszavontad.'); break;
       case 'chat': S.chat = !S.chat; render(); if (S.chat) { var ci = document.getElementById('chatin'); if (ci && window.innerWidth > 640) ci.focus(); } break;
       case 'chatq': if (a.dataset.q === 'Van még kérdésem') { S.chatMsgs.push({ from: 'bot', t: 'Írd be nyugodtan, miben segíthetek.', chips: CHIPS }); render(); } else chatSend(a.dataset.q); break;
       case 'oppf': set({ oppFilter: a.dataset.v }); break;
