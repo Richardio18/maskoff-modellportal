@@ -314,6 +314,14 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   .chat-fab.open{display:none}
 }
 
+/* opportunities */
+.opp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 20px}
+.opp-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:var(--muted)}
+.opp-act{display:flex;align-items:center;gap:8px}
+.note{padding:12px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--text-2);line-height:1.55;margin-bottom:16px}
+select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+@media (max-width:700px){.opp{grid-template-columns:minmax(0,1fr);padding:16px}.opp-act{justify-content:space-between}.opp-act .btn{flex:1}}
+
 </style>
 </head>
 <body>
@@ -345,6 +353,9 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     x: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     out: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>',
     search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+    brief: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>',
+    ext: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    bookmark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
     mail: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
     more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'
   };
@@ -373,10 +384,18 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     { id: 'i3', day: 18, mon: 'jan', title: 'Szépségápolási influenszer kampány', client: 'Kozmetikai márka', type: 'Social media', place: 'Otthonról', time: '3 rövid videó, 2 héten belül', fee: 90000, received: 'december 9.', desc: '3 db 15–30 másodperces videó a saját Instagram- és TikTok-fiókodra, a termékeket postán küldik.', status: 'accepted' },
     { id: 'i4', day: 12, mon: 'dec', title: 'Katalógusfotózás', client: 'Cipőmárka', type: 'Fotózás', place: 'Győr', time: '1 nap', fee: 40000, received: 'november 30.', desc: 'Lábbeli-katalógus fotózása, utazás saját költségen.', status: 'declined' }
   ];
+  var OPPS_DEFAULT = [
+    { id: 'o1', type: 'Munka', title: 'Női modellt keresünk ékszer-termékfotózásra', group: 'Modellmunkák Budapest', loc: 'Budapest, VIII. kerület', when: 'December 19.', pay: '25 000 Ft / fél nap', posted: 'ma', url: 'https://www.facebook.com/groups/' },
+    { id: 'o2', type: 'Casting', title: 'Nyílt casting zenei klipforgatáshoz', group: 'Casting és statiszta munkák', loc: 'Budapest', when: 'December 21., 10:00–16:00', pay: 'Fizetett szerep', posted: 'tegnap', url: 'https://www.facebook.com/groups/' },
+    { id: 'o3', type: 'Munka', title: 'Instagram-tartalom egy budapesti kávézónak', group: 'Influenszer együttműködések', loc: 'Budapest, belváros', when: 'Január eleje, rugalmas', pay: 'Barter + 20 000 Ft', posted: '2 napja', url: 'https://www.facebook.com/groups/' },
+    { id: 'o4', type: 'Casting', title: 'Reklámfilm-casting 18–28 éves szereplőknek', group: 'Casting és statiszta munkák', loc: 'Budapest, Óbuda', when: 'Január 8.', pay: 'Díj a szereptől függ', posted: '3 napja', url: 'https://www.facebook.com/groups/' },
+    { id: 'o5', type: 'Munka', title: 'Hostess munka céges rendezvényre', group: 'Rendezvény és hostess munkák', loc: 'Budapest, XIII. kerület', when: 'December 30., 18:00–24:00', pay: '4 000 Ft / óra', posted: '4 napja', url: 'https://www.facebook.com/groups/' }
+  ];
   var INQ_ST = { 'new': ['Új', 'ok'], asked: ['Kérdésre vár', 'warn'], accepted: ['Elfogadva', ''], declined: ['Elutasítva', 'bad'] };
   var NOTIFS = [
     { t: 'Új megkeresés: reklámkampány a tavaszi kollekcióhoz', m: 'Budapest · ma 18:40', go: '#/m/inquiries' },
     { t: 'Új casting: december 20., nyitott casting', m: 'tegnap', go: '#/m/castings' },
+    { t: '5 új munkalehetőség a Facebook-csoportokból', m: 'tegnap', go: '#/m/jobs' },
     { t: 'Elkészültek a fotóid – 13 kép letölthető', m: 'december 8.', go: '#/m/photos' },
     { t: 'Az Arany badge-ed március 11-én lejár', m: 'december 11.', go: '#/m/badge' }
   ];
@@ -405,7 +424,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     'Tóth Dóra\t\t+36 30 000 0001\t168\t38\tXS\tModell\tAlap\t0';
 
   /* ---------- support chat ---------- */
-  var GO = { shoots: ['#/m/shoots', 'Fotózások megnyitása'], photos: ['#/m/photos', 'Fotóim megnyitása'], badge: ['#/m/badge', 'Badge megnyitása'], cast: ['#/m/castings', 'Castingok megnyitása'], inq: ['#/m/inquiries', 'Megkeresések megnyitása'], prof: ['#/m/profile', 'Adatlap megnyitása'], pay: ['#/m/payments', 'Befizetések megnyitása'] };
+  var GO = { shoots: ['#/m/shoots', 'Fotózások megnyitása'], photos: ['#/m/photos', 'Fotóim megnyitása'], badge: ['#/m/badge', 'Badge megnyitása'], cast: ['#/m/castings', 'Castingok megnyitása'], inq: ['#/m/inquiries', 'Megkeresések megnyitása'], prof: ['#/m/profile', 'Adatlap megnyitása'], pay: ['#/m/payments', 'Befizetések megnyitása'], jobs: ['#/m/jobs', 'Munkalehetőségek megnyitása'] };
   var FAQ = [
     { k: ['foglalo', 'hatarido', 'mikor kell fizet', 'fizetni', 'befizet', 'hatralek', 'utal'], a: 'A foglaló 15 000 Ft, ezzel lefoglalod a helyed a fotózásra. A csomag teljes díját legkésőbb a fotózás előtti napig kötelező rendezni. A határidő előtt e-mailben és itt is emlékeztetünk.', go: ['shoots'] },
     { k: ['klarna', 'reszlet', 'kartya', 'apple pay', 'google pay', 'fizetesi mod', 'hogyan fizet'], a: 'Fizethetsz bankkártyával (Apple Pay és Google Pay is működik), vagy Klarnával 3 kamatmentes részletben, 30 naponta. A fizetési módot a foglalásnál vagy a badge vásárlásánál választod ki.' },
@@ -413,6 +432,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     { k: ['idopont', 'fotozas', 'mikor van', 'modosit', 'atrak', 'mas nap'], a: 'A szabad fotózási időpontokat a Fotózások oldalon látod, ott tudsz napot és csomagot választani. Ha egy meglévő időpontot módosítanál, írd meg itt, és egy munkatárs egyeztet veled.', go: ['shoots'], human: true },
     { k: ['foto', 'kep', 'letolt', 'galeria', 'zip', 'felbontas'], a: 'A fotóidat a Fotóim oldalon találod. Minden képet egyenként is letölthetsz teljes felbontásban, vagy egyben ZIP-ként. A képek a fotózás után pár napon belül kerülnek fel.', go: ['photos'] },
     { k: ['badge', 'arany', 'ezust', 'bronz', 'kiemel'], a: 'A badge előrébb hozza a profilodat a modellkeresőben. Bronz, Ezüst és Arany szint van, 2 hónaptól 2 évig. Lejárat előtt 7 nappal emlékeztetünk, utána a badge automatikusan lekerül.', go: ['badge'] },
+    { k: ['munkalehetoseg', 'facebook', 'csoport', 'allas', 'hirdetes'], a: 'A Munkalehetőségek oldalon gyűjtjük össze neked a Facebook-csoportokban talált munkákat és castingokat. A jelentkezés az eredeti bejegyzésnél, a hirdetőnél történik. Ami érdekel, azt elmentheted.', go: ['jobs'] },
     { k: ['casting', 'jelentkez'], a: 'A MASKOFF castingjait a Castingok oldalon látod. Egy gombnyomással jelentkezhetsz, és visszaigazoljuk az időpontot.', go: ['cast'] },
     { k: ['megkereses', 'munka', 'ajanlat', 'ugyfel', 'dij', 'elfogad'], a: 'Az ügyfelek ajánlatai a Megkeresések fülön vannak. Mindegyiknél látod a díjat és a részleteket, és ott tudod elfogadni, elutasítani vagy kérdezni.', go: ['inq'] },
     { k: ['adatlap', 'meret', 'magassag', 'profil', 'modosit adat', 'bemutatkoz'], a: 'Az adataidat az Adatlapom oldalon tudod módosítani. Mentés után a MASKOFF jóváhagyja, és utána frissül a nyilvános profilod.', go: ['prof'] },
@@ -436,6 +456,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 
   /* ---------- state ---------- */
   var S = {
+    opps: store.get('opps', OPPS_DEFAULT), saved: store.get('saved', {}), oppFilter: 'all', newOpp: {},
     chat: false, chatTyping: false, chatDraft: '', chatMsgs: [{ from: 'bot', t: 'Szia! A MASKOFF ügyfélszolgálata vagyok. Kérdezz bátran a fizetésről, a fotózásokról, a fotóidról vagy a badge-ekről.', chips: CHIPS }],
     inqSt: store.get('inqSt', {}), inq: null, inqFilter: 'open',
     avail: store.get('avail', true), read: store.get('read', false), applied: store.get('applied', { c2: true }),
@@ -449,12 +470,12 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   /* ---------- routing ---------- */
   function route() { var h = location.hash.replace(/^#\/?/, ''); return h || 'login'; }
   var MODEL_NAV = [
-    { r: 'm/home', l: 'Áttekintés', i: 'home' }, { r: 'm/inquiries', l: 'Megkeresések', i: 'mail' }, { r: 'm/shoots', l: 'Fotózások', i: 'cam' }, { r: 'm/castings', l: 'Castingok', i: 'star' },
+    { r: 'm/home', l: 'Áttekintés', i: 'home' }, { r: 'm/inquiries', l: 'Megkeresések', i: 'mail' }, { r: 'm/shoots', l: 'Fotózások', i: 'cam' }, { r: 'm/castings', l: 'Castingok', i: 'star' }, { r: 'm/jobs', l: 'Munkalehetőségek', i: 'brief' },
     { r: 'm/photos', l: 'Fotóim', i: 'img' }, { r: 'm/profile', l: 'Adatlapom', i: 'user' }, { r: 'm/badge', l: 'Badge', i: 'badge' }, { r: 'm/payments', l: 'Befizetések', i: 'card' }
   ];
   var MODEL_TABS = [{ r: 'm/home', l: 'Főoldal', i: 'home' }, { r: 'm/inquiries', l: 'Megkeresés', i: 'mail' }, { r: 'm/shoots', l: 'Fotózás', i: 'cam' }, { r: 'm/castings', l: 'Casting', i: 'star' }, { r: 'm/photos', l: 'Fotók', i: 'img' }, { r: 'm/account', l: 'Fiók', i: 'more' }];
-  var ADMIN_NAV = [{ r: 'a/overview', l: 'Modellek helyzete', s: 'Modellek', i: 'grid' }, { r: 'a/finance', l: 'Pénzügy és fotózások', s: 'Pénzügy', i: 'money' }, { r: 'a/import', l: 'Import Sheetsből', s: 'Import', i: 'upload' }];
-  var TITLES = { 'm/home': 'Áttekintés', 'm/shoots': 'Fotózások', 'm/castings': 'Castingok', 'm/inquiries': 'Megkeresések', 'm/photos': 'Fotóim', 'm/profile': 'Modelladatlap', 'm/badge': 'Badge', 'm/payments': 'Befizetések', 'm/account': 'Fiókom', 'a/overview': 'Modellek helyzete', 'a/finance': 'Pénzügy és fotózások', 'a/import': 'Import Google Sheetsből' };
+  var ADMIN_NAV = [{ r: 'a/overview', l: 'Modellek helyzete', s: 'Modellek', i: 'grid' }, { r: 'a/finance', l: 'Pénzügy és fotózások', s: 'Pénzügy', i: 'money' }, { r: 'a/import', l: 'Import Sheetsből', s: 'Import', i: 'upload' }, { r: 'a/jobs', l: 'Munkalehetőségek', s: 'Munkák', i: 'brief' }];
+  var TITLES = { 'm/home': 'Áttekintés', 'm/shoots': 'Fotózások', 'm/castings': 'Castingok', 'm/inquiries': 'Megkeresések', 'm/jobs': 'Munkalehetőségek', 'a/jobs': 'Munkalehetőségek kezelése', 'm/photos': 'Fotóim', 'm/profile': 'Modelladatlap', 'm/badge': 'Badge', 'm/payments': 'Befizetések', 'm/account': 'Fiókom', 'a/overview': 'Modellek helyzete', 'a/finance': 'Pénzügy és fotózások', 'a/import': 'Import Google Sheetsből' };
 
   function inqStatus(q) { return S.inqSt[q.id] || q.status; }
   function newInq() { return INQ.filter(function (q) { return inqStatus(q) === 'new'; }).length; }
@@ -495,7 +516,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
         '<button type="button" class="icon-btn" data-act="bell" aria-label="Értesítések' + (unread ? ', ' + unread + ' olvasatlan' : '') + '" aria-expanded="' + S.bell + '">' + I.bell + (unread ? '<span class="badge-dot">' + unread + '</span>' : '') + '</button>' +
         (S.bell ? vNotifs() : '') + '<img class="avatar hide-m" src="' + PH.av + '" alt="Popper Petra" style="width:36px;height:36px">') + '</div></header>';
     var tabbar = '<nav class="tabbar" aria-label="Fő menü" style="grid-template-columns:repeat(' + tabs.length + ',1fr)">' + tabs.map(function (t) {
-      var on = r === t.r || (t.r === 'm/account' && ['m/profile', 'm/badge', 'm/payments'].indexOf(r) >= 0);
+      var on = r === t.r || ((t.r === 'm/account' && ['m/profile', 'm/badge', 'm/payments'].indexOf(r) >= 0) || (t.r === 'm/castings' && r === 'm/jobs'));
       return '<a href="#/' + t.r + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + I[t.i] + (t.s || t.l) + '</a>';
     }).join('') + '</nav>';
     return '<div class="shell">' + side + '<div class="main">' + top + '<main class="content" id="main">' + body + '</main></div>' + tabbar + '</div>';
@@ -542,7 +563,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
       '<div class="sticky-sum"><div><div class="xs muted">Kiválasztva</div><div style="font-size:15px;font-weight:600;margin-top:2px">' + sh.date + ' · ' + pk.name + ' · ' + ft(pk.price) + '</div></div><button type="button" class="btn btn-primary" data-act="book">Foglalás · ' + ft(DEPOSIT) + ' foglaló</button></div>';
   }
   function vCastings() {
-    return '<div class="page-h"><div><h1>Castingok</h1><p>A MASKOFF nyitott castingjai. Jelentkezz, és visszaigazoljuk az időpontot. Az ügyfelek ajánlatait a <a href="#/m/inquiries">Megkeresések</a> fülön találod.</p></div></div>' +
+    return '<div class="page-h"><div><h1>Castingok</h1><p>A MASKOFF nyitott castingjai. Jelentkezz, és visszaigazoljuk az időpontot. Az ügyfelek ajánlatait a <a href="#/m/inquiries">Megkeresések</a> fülön találod.</p></div><a class="btn" href="#/m/jobs">' + I.brief + 'Munkalehetőségek · ' + OPPS_count() + '</a></div>' +
       '<div class="divider-list">' + CASTINGS.map(function (c) {
         var on = !!S.applied[c.id];
         return '<div class="cast"><div class="date-box" style="width:60px"><div class="d">' + c.day + '</div><div class="m">' + c.mon + '</div></div><div style="min-width:0"><div style="font-size:16px;font-weight:500">' + esc(c.title) + '</div><div class="small muted" style="margin-top:4px">' + esc(c.meta) + '</div></div><span class="chip">' + c.tag + '</span>' +
@@ -574,6 +595,37 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
         : st === 'accepted' ? '<div class="card" style="border-color:var(--accent)"><div style="font-weight:600">Elfogadtad ezt a megkeresést.</div><p class="small muted" style="margin-top:6px;line-height:1.5">A részleteket (pontos helyszín, kapcsolattartó) e-mailben küldjük a munka előtt.</p></div><button type="button" class="btn btn-ghost" data-act="inqreset">Mégsem tudom vállalni</button>'
         : '<p class="small muted">Ezt a megkeresést elutasítottad.</p><button type="button" class="btn" data-act="inqreset">Mégis érdekel</button>') +
       '</aside></div>';
+  }
+  function OPPS_count() { return S.opps.length; }
+  function oppCard(o, admin) {
+    var saved = !!S.saved[o.id];
+    return '<article class="card opp"><div class="opp-main"><div class="row wrap" style="gap:8px;margin-bottom:8px"><span class="chip ' + (o.type === 'Casting' ? 'warn' : 'ok') + '">' + esc(o.type) + '</span><span class="xs muted">' + esc(o.group) + ' · ' + esc(o.posted) + '</span></div>' +
+      '<h3 style="font-size:17px;line-height:1.35">' + esc(o.title) + '</h3>' +
+      '<div class="opp-meta">' + (o.loc ? '<span>' + esc(o.loc) + '</span>' : '') + (o.when ? '<span>' + esc(o.when) + '</span>' : '') + (o.pay ? '<span class="text-2" style="font-weight:600">' + esc(o.pay) + '</span>' : '') + '</div></div>' +
+      '<div class="opp-act">' + (admin ? '<button type="button" class="btn btn-sm" data-act="oppdel" data-id="' + o.id + '">Eltávolítás</button>' :
+        '<button type="button" class="icon-btn" data-act="oppsave" data-id="' + o.id + '" aria-pressed="' + saved + '" aria-label="' + (saved ? 'Mentés törlése' : 'Mentés') + '" style="border-color:var(--line-2);' + (saved ? 'color:var(--accent)' : '') + '">' + I.bookmark + '</button>') +
+      '<a class="btn ' + (admin ? 'btn-sm' : 'btn-light') + '" href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer">Bejegyzés megnyitása ' + I.ext + '</a></div></article>';
+  }
+  function vJobs() {
+    var f = S.oppFilter, list = S.opps.filter(function (o) { return f === 'all' || (f === 'saved' ? S.saved[o.id] : o.type === f); });
+    var tabs = [['all', 'Mind · ' + S.opps.length], ['Munka', 'Munkák'], ['Casting', 'Castingok'], ['saved', 'Mentett']];
+    return '<div class="page-h"><div><h1>Munkalehetőségek</h1><p>Facebook-csoportokból válogatott munkák és castingok. A jelentkezés az eredeti bejegyzésnél, a hirdetőnél történik.</p></div></div>' +
+      '<div class="role-switch" style="display:inline-grid;grid-template-columns:repeat(4,auto);margin-bottom:16px">' + tabs.map(function (t) { var on = f === t[0]; return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="oppf" data-v="' + t[0] + '" aria-pressed="' + on + '" style="padding:0 14px">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="note small"><b>Jó tudni:</b> ezeket nem a MASKOFF hirdeti, csak összegyűjtjük neked. Zárt csoportnál a bejegyzés megnyitásához tagnak kell lenned. Ha egy hirdetés gyanús (előre pénzt kérnek, nincs cégnév), írj nekünk a chatben.</div>' +
+      (list.length ? '<div class="stack" style="gap:10px">' + list.map(function (o) { return oppCard(o, false); }).join('') + '</div>' : '<div class="card muted" style="text-align:center;padding:40px">' + (f === 'saved' ? 'Még nem mentettél lehetőséget. A könyvjelző ikonnal mentheted el, ami érdekel.' : 'Most nincs ilyen lehetőség.') + '</div>');
+  }
+  function vAdminJobs() {
+    var n = S.newOpp;
+    var inp = function (k, l, ph, req) { return '<label class="field">' + l + (req ? ' *' : '') + '<input class="input" data-opp="' + k + '" value="' + esc(n[k] || '') + '" placeholder="' + esc(ph) + '"' + (req ? ' required' : '') + '></label>'; };
+    return '<div class="page-h"><div><h1>Munkalehetőségek kezelése</h1><p>Másold be egy Facebook-csoportban talált munka vagy casting linkjét. Mentés után azonnal megjelenik a modellek Munkalehetőségek oldalán.</p></div></div>' +
+      '<form class="card stack" data-form="opp" style="margin-bottom:28px;max-width:920px" novalidate><h2 style="font-size:16px">Új lehetőség</h2>' +
+      inp('url', 'Facebook-bejegyzés linkje', 'https://www.facebook.com/groups/…/posts/…', true) +
+      '<div class="grid g2">' + inp('title', 'Cím', 'Pl. Női modellt keresünk termékfotózásra', true) +
+      '<label class="field">Típus *<select class="input" data-opp="type"><option' + (n.type === 'Casting' ? '' : ' selected') + '>Munka</option><option' + (n.type === 'Casting' ? ' selected' : '') + '>Casting</option></select></label>' +
+      inp('group', 'Facebook-csoport neve', 'Pl. Modellmunkák Budapest') + inp('loc', 'Helyszín', 'Pl. Budapest, VIII. kerület') + inp('when', 'Időpont', 'Pl. December 19., 10:00') + inp('pay', 'Díj', 'Pl. 25 000 Ft / fél nap') + '</div>' +
+      '<div class="row wrap" style="gap:12px"><button class="btn btn-primary" type="submit">Kitesszük a modelleknek</button><span class="xs muted">* kötelező</span></div></form>' +
+      '<div class="row between wrap" style="margin-bottom:12px"><h2 style="font-size:16px">Kint lévő lehetőségek <span class="muted" style="font-weight:400">· ' + S.opps.length + '</span></h2></div>' +
+      '<div class="stack" style="gap:10px">' + S.opps.map(function (o) { return oppCard(o, true); }).join('') + '</div>';
   }
   function vPhotos() {
     return '<div class="page-h"><div><h1>Fotóim <span class="muted" style="font-weight:400">13</span></h1><p>Teljes felbontásban letölthetők. Kattints egy képre a nagyításhoz.</p></div><button type="button" class="btn" data-act="zip">' + I.dl + 'Összes letöltése (ZIP)</button></div>' +
@@ -621,7 +673,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     var it = function (href, l, r) { return '<a href="' + href + '" class="row between" style="min-height:58px;text-decoration:none;font-size:15px">' + l + '<span class="small muted">' + (r || '›') + '</span></a>'; };
     return '<div class="stack" style="gap:20px"><div class="hello"><img src="' + PH.av + '" alt=""><div><h1 style="font-size:22px">Popper Petra</h1><p class="small muted">petra@pelda.hu</p></div></div>' +
       '<button type="button" class="avail' + (S.avail ? ' on' : '') + '" data-act="avail"><span><div class="t">' + (S.avail ? 'Elérhető vagyok' : 'Jelenleg nem vállalok munkát') + '</div><div class="s">' + (S.avail ? 'Látszol a modellkeresőben' : 'A profilod „nem elérhető” jelzést kap') + '</div></span><span class="switch' + (S.avail ? ' on' : '') + '"></span></button>' +
-      '<div class="divider-list">' + it('#/m/profile', 'Modelladatlapom') + it('#/m/badge', 'Badge', '<span class="gold">Arany · márc. 11-ig</span>') + it('#/m/payments', 'Befizetések') + it('#', 'Szerződéseim') + it('#', 'Értesítési beállítások') + it('#', 'Jelszó módosítása') + '<a href="#/login" class="row" style="min-height:58px;text-decoration:none;font-size:15px;color:var(--danger)">Kilépés</a></div></div>';
+      '<div class="divider-list">' + it('#/m/jobs', 'Munkalehetőségek', OPPS_count() + ' lehetőség') + it('#/m/profile', 'Modelladatlapom') + it('#/m/badge', 'Badge', '<span class="gold">Arany · márc. 11-ig</span>') + it('#/m/payments', 'Befizetések') + it('#', 'Szerződéseim') + it('#', 'Értesítési beállítások') + it('#', 'Jelszó módosítása') + '<a href="#/login" class="row" style="min-height:58px;text-decoration:none;font-size:15px;color:var(--danger)">Kilépés</a></div></div>';
   }
 
   /* ---------- admin pages ---------- */
@@ -732,7 +784,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   function render() {
     var r = route(), body;
     if (r === 'login') { document.title = 'Belépés · MASKOFF Models'; root.innerHTML = vLogin() + vChat(r) + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : ''); return; }
-    var V = { 'm/home': vHome, 'm/shoots': vShoots, 'm/castings': vCastings, 'm/inquiries': vInquiries, 'm/photos': vPhotos, 'm/profile': vProfile, 'm/badge': vBadge, 'm/payments': vPayments, 'm/account': vAccount, 'a/overview': vOverview, 'a/finance': vFinance, 'a/import': vImport };
+    var V = { 'm/home': vHome, 'm/shoots': vShoots, 'm/castings': vCastings, 'm/inquiries': vInquiries, 'm/jobs': vJobs, 'a/jobs': vAdminJobs, 'm/photos': vPhotos, 'm/profile': vProfile, 'm/badge': vBadge, 'm/payments': vPayments, 'm/account': vAccount, 'a/overview': vOverview, 'a/finance': vFinance, 'a/import': vImport };
     if (!V[r]) { location.hash = '#/login'; return; }
     document.title = (TITLES[r] || 'MASKOFF') + ' · MASKOFF Models';
     var focusId = document.activeElement && document.activeElement.id, selS = document.activeElement && document.activeElement.selectionStart;
@@ -766,6 +818,9 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
       case 'apply': var on = !S.applied[a.dataset.id]; S.applied[a.dataset.id] = on; store.set('applied', S.applied); toast(on ? 'Jelentkezésedet elküldtük.' : 'Jelentkezésedet visszavontad.'); break;
       case 'chat': S.chat = !S.chat; render(); if (S.chat) { var ci = document.getElementById('chatin'); if (ci && window.innerWidth > 640) ci.focus(); } break;
       case 'chatq': if (a.dataset.q === 'Van még kérdésem') { S.chatMsgs.push({ from: 'bot', t: 'Írd be nyugodtan, miben segíthetek.', chips: CHIPS }); render(); } else chatSend(a.dataset.q); break;
+      case 'oppf': set({ oppFilter: a.dataset.v }); break;
+      case 'oppsave': var sv = !S.saved[a.dataset.id]; if (sv) S.saved[a.dataset.id] = true; else delete S.saved[a.dataset.id]; store.set('saved', S.saved); toast(sv ? 'Elmentve a Mentett lehetőségek közé.' : 'Eltávolítva a mentettek közül.'); break;
+      case 'oppdel': S.opps = S.opps.filter(function (o) { return o.id !== a.dataset.id; }); store.set('opps', S.opps); toast('Lehetőség eltávolítva.'); break;
       case 'inqf': set({ inqFilter: a.dataset.v }); break;
       case 'inq': set({ inq: a.dataset.id }); break;
       case 'closeinq': set({ inq: null }); break;
@@ -810,13 +865,22 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
     if (e.key === 'Enter' && e.target.matches && e.target.matches('tr[data-act="open"]')) set({ drawer: +e.target.dataset.id });
   });
   document.addEventListener('input', function (e) {
+    if (e.target.dataset && e.target.dataset.opp) S.newOpp[e.target.dataset.opp] = e.target.value;
     if (e.target.id === 'chatin') S.chatDraft = e.target.value;
     if (e.target.id === 'q') { S.q = e.target.value; render(); }
     if (e.target.id === 'paste') S.pasted = e.target.value;
   });
+  document.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.opp) S.newOpp[e.target.dataset.opp] = e.target.value; });
   document.addEventListener('submit', function (e) {
     var f = e.target.dataset.form; if (!f) return; e.preventDefault();
     if (f === 'login') { location.hash = S.loginRole === 'admin' ? '#/a/overview' : '#/m/home'; }
+    if (f === 'opp') {
+      var n = S.newOpp, url = (n.url || '').trim(), title = (n.title || '').trim();
+      if (!/^https?:\/\/\S+\.\S+/.test(url)) { toast('Adj meg egy érvényes linket (https://…).'); return; }
+      if (!title) { toast('Adj meg egy címet.'); return; }
+      S.opps.unshift({ id: 'o' + Date.now(), type: n.type || 'Munka', title: title, group: (n.group || '').trim() || 'Facebook-csoport', loc: (n.loc || '').trim(), when: (n.when || '').trim(), pay: (n.pay || '').trim(), posted: 'most', url: url });
+      store.set('opps', S.opps); S.newOpp = {}; toast(/facebook\.com|fb\.com|fb\.me/.test(url) ? 'Kitettük: már látják a modellek.' : 'Kitettük. Figyelem: a link nem Facebookra mutat.'); return;
+    }
     if (f === 'chat') { var ci = document.getElementById('chatin'); chatSend(ci ? ci.value : ''); setTimeout(function () { var c2 = document.getElementById('chatin'); if (c2) c2.focus(); }, 0); return; }
     if (f === 'profile') toast('Adatlap mentve. Jóváhagyás után frissül a profilod.');
   });
