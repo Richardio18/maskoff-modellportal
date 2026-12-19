@@ -478,6 +478,10 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .binfo p{margin:0;font-size:13px;line-height:1.55;color:var(--text-2)}
 .binfo b{color:var(--text)}
 @media (max-width:1023px){.badge-side{position:static}}
+.bt-name{display:inline-flex;align-items:center;gap:6px}
+.tier-dot{display:flex;align-items:center;justify-content:center;color:#0b0b0b}
+.bt-name{display:inline-flex;align-items:center;gap:6px}
+.tier-dot{display:flex;align-items:center;justify-content:center;color:#0b0b0b}
 
 </style>
 </head>
@@ -767,13 +771,14 @@ sk: {
 (function (I) {
 var X = {
 hu: {
+  accept_now: 'Elfogadom', decline_now: 'Nem fogadom el', inq_intro: 'Ügyfelek, akik a profilod alapján dolgoznának veled. Jelöld, hogy elfogadod-e – így mindig látod, hol tartasz.',
   pk_std_head: '10–15 kész portfóliókép', pk_opt_head: '20–25 kész portfóliókép',
   pk_std_1: '**Profi fotós** a portfóliód elkészítéséhez', pk_std_2: '**Profi fotóstúdió** stúdióvilágítással és a fotózás technikai felszerelésével', pk_std_3: '**Modellmentor és workshop** a pózok, a testtartás és az arckifejezések gyakorlásához', pk_std_4: '**Styling** a saját ruháid összeállításához', pk_std_5: '**Fodrász** a frizurád elkészítéséhez', pk_std_6: '**Sminkes** a fotózás előtti felkészítéshez', pk_std_7: '**Fotózás 3 saját szettben** – streetwear, hétköznapi és elegáns összeállításban', pk_std_8: '**Ajándékcsomag:** Monster márkájú termékek, aláírt MASKOFF Models részvételi oklevél, kiegészítők', pk_std_9: '**10 perces oktatóvideó** a workshop utánra',
   pk_opt_1: '**Profi fotós** a portfóliód elkészítéséhez', pk_opt_2: '**Profi fotóstúdió** stúdióvilágítással és a fotózás technikai felszerelésével', pk_opt_3: '**Egyéni fotózási koncepció** a stílusodhoz és a választott modellkedési területhez', pk_opt_4: '**Személyre szabott mentorálás** és pózgyakorlás modellmentorral', pk_opt_5: '**Teljes körű styling** minden szettedhez', pk_opt_6: '**Fodrász** a frizurád elkészítéséhez', pk_opt_7: '**Szettenkénti smink** a sminkestől', pk_opt_8: '**Fotózás 3–5 saját szettben**, többféle háttérrel', pk_opt_9: '**Ajándékcsomag:** Monster márkájú termékek, aláírt MASKOFF Models részvételi oklevél, kiegészítők', pk_opt_10: '**10 perces oktatóvideó** a workshop utánra', pk_opt_11: '**3 hónap Arany badge** külön platformmegállapodás esetén – a profilod díj nélkül előrébb jelenik meg a listában',
   faq: 'Gyakori kérdések', faq_q1: 'Mikor kapom meg a képeket?', faq_a1: 'A fotózást követő első munkanaptól számítva legkésőbb 30 munkanapon belül. Az átadás módját, az utómunkát, a fotózás helyét és várható időtartamát megrendelés előtt írásban egyeztetjük.',
   faq_q2: 'Használhatom a képeket más ügynökségnél?', faq_a2: 'Igen, a kész képeket saját portfóliódban használhatod, és más cégeknek is bemutathatod. A fotózás nem jár kizárólagossággal.',
   faq_q3: 'Kötelező regisztrálnom a platformra?', faq_a3: 'A fotózás önállóan megrendelhető. A weboldalon való megjelenésről külön állapodunk meg. A feltüntetett árak a fotózási csomagok teljes díjai. Modellmunkát vagy bevételt nem garantálunk.',
-  badge_intro: 'Nem kötelező – extra láthatóság, több lehetőség. A badge kiemeli a profilodat, fizetés után azonnal megjelenik.',
+  badge_intro: 'Extra láthatóság, több lehetőség. A badge kiemeli a profilodat, fizetés után azonnal megjelenik.',
   tier_influ: 'Influenszer', tier_viral: 'Virál', tier_bronz: 'Bronz', tier_ezust: 'Ezüst', tier_arany: 'Arany', tier_gyemant: 'Gyémánt', free: 'Ingyenes',
   tier_influ_f1: 'Extra láthatóság a platformon', tier_influ_f2: 'Segít gyorsabban elérni a lehetőségeket',
   tier_viral_f1: 'Enyhe kiemelés a keresésekben (kb. +10% elérés)', tier_viral_f2: 'Több megjelenés az ajánlásokban', tier_viral_f3: 'Profilod frissként jelenik meg a listákban',
@@ -784,17 +789,18 @@ hu: {
   influ_cond_short: '10 000 követő vagy havi virál MASKOFF videó', influ_cond_t: 'Feltételek', influ_c1: 'Minimum 10 000 követő TikTokon vagy Instagramon', influ_c2: 'Havi 2–3 videó vagy story a MASKOFF Models-ről', influ_c3: 'A MASKOFF Models oldal megjelölése a tartalmakban',
   influ_req: 'Influenszer badge igénylése', influ_sent: 'Igénylés elküldve', influ_toast: 'Elküldtük az igénylést. Ellenőrizzük a fiókodat, és e-mailben jelzünk.', influ_pending: 'Igénylés elbírálás alatt',
   binfo_1: 'A badge-ek **NEM kötelezőek**. Minden modell ugyanúgy kap munkalehetőséget badge nélkül is.', binfo_2: 'A badge-ek **korlátozott számban** érhetők el, így nem mindenki kaphatja meg a legmagasabb szinteket.', binfo_3: 'A rendszer célja nem az, hogy bárki kimaradjon, hanem hogy aki szeretne **extra figyelmet** kapni, könnyebben ki tudjon emelkedni.',
-  badge_q: 'Kérdésed van valamelyik badge-ről?', write_us: 'Írj nekünk bátran!', no_badge: 'Most nincs aktív badge-ed. A badge nem kötelező – ha szeretnél kiemelkedni, válassz egyet.',
-  bot_visible: 'A profilodat badge-dzsel tudod kiemelni (nem kötelező):\n• Influenszer – ingyenes, 10 000 követőtől\n• Virál – {v}-tól\n• Bronz – {a}-tól\n• Ezüst – {b}-tól\n• Arany – {c}-tól\n• Gyémánt – {d}-tól (maximális láthatóság)\nAz árak 2 hónapra szólnak. Emellett sokat segít, ha az adatlapod 100%-ig ki van töltve.'
+  badge_q: 'Kérdésed van valamelyik badge-ről?', write_us: 'Írj nekünk bátran!', no_badge: 'Most nincs aktív badge-ed. Válassz egyet, hogy kiemelkedj.',
+  bot_visible: 'A profilodat badge-dzsel tudod kiemelni:\n• Influenszer – ingyenes, 10 000 követőtől\n• Virál – {v}-tól\n• Bronz – {a}-tól\n• Ezüst – {b}-tól\n• Arany – {c}-tól\n• Gyémánt – {d}-tól (maximális láthatóság)\nAz árak 2 hónapra szólnak. Emellett sokat segít, ha az adatlapod 100%-ig ki van töltve.'
 },
 en: {
+  accept_now: 'Accept', decline_now: 'Decline', inq_intro: 'Clients who\'d like to work with you based on your profile. Mark whether you accept – so you always know where you stand.',
   pk_std_head: '10–15 finished portfolio photos', pk_opt_head: '20–25 finished portfolio photos',
   pk_std_1: '**Professional photographer** for your portfolio', pk_std_2: '**Professional photo studio** with studio lighting and full equipment', pk_std_3: '**Model mentor and workshop** to practise poses, posture and expressions', pk_std_4: '**Styling** of your own outfits', pk_std_5: '**Hairdresser** to do your hair', pk_std_6: '**Make-up artist** to get you ready', pk_std_7: '**Shoot in 3 of your own outfits** – streetwear, casual and elegant', pk_std_8: '**Gift pack:** Monster branded products, signed MASKOFF Models certificate, accessories', pk_std_9: '**10-minute tutorial video** after the workshop',
   pk_opt_1: '**Professional photographer** for your portfolio', pk_opt_2: '**Professional photo studio** with studio lighting and full equipment', pk_opt_3: '**Personal shoot concept** for your style and chosen modelling area', pk_opt_4: '**Personal mentoring** and pose practice with a model mentor', pk_opt_5: '**Full styling** for every outfit', pk_opt_6: '**Hairdresser** to do your hair', pk_opt_7: '**Make-up for each outfit** by a make-up artist', pk_opt_8: '**Shoot in 3–5 of your own outfits**, with several backdrops', pk_opt_9: '**Gift pack:** Monster branded products, signed MASKOFF Models certificate, accessories', pk_opt_10: '**10-minute tutorial video** after the workshop', pk_opt_11: '**3 months of Gold badge** with a separate platform agreement – your profile shows higher in the list at no extra cost',
   faq: 'FAQ', faq_q1: 'When do I get the photos?', faq_a1: 'Within 30 working days at the latest, counted from the first working day after the shoot. Delivery, retouching, location and expected length are agreed in writing before you order.',
   faq_q2: 'Can I use the photos with other agencies?', faq_a2: 'Yes, you can use the finished photos in your own portfolio and show them to other companies. The shoot comes with no exclusivity.',
   faq_q3: 'Do I have to register on the platform?', faq_a3: 'The shoot can be ordered on its own. Appearing on the website is agreed separately. Listed prices are the full fees of the packages. We don\'t guarantee modelling work or income.',
-  badge_intro: 'Optional – extra visibility, more opportunities. A badge highlights your profile and appears right after payment.',
+  badge_intro: 'Extra visibility, more opportunities. A badge highlights your profile and appears right after payment.',
   tier_influ: 'Influencer', tier_viral: 'Viral', tier_bronz: 'Bronze', tier_ezust: 'Silver', tier_arany: 'Gold', tier_gyemant: 'Diamond', free: 'Free',
   tier_influ_f1: 'Extra visibility on the platform', tier_influ_f2: 'Helps you reach opportunities faster',
   tier_viral_f1: 'A light boost in searches (approx. +10% reach)', tier_viral_f2: 'More appearances in recommendations', tier_viral_f3: 'Your profile shows as fresh in the lists',
@@ -805,17 +811,18 @@ en: {
   influ_cond_short: '10,000 followers or a monthly viral MASKOFF video', influ_cond_t: 'Requirements', influ_c1: 'At least 10,000 followers on TikTok or Instagram', influ_c2: '2–3 videos or stories a month about MASKOFF Models', influ_c3: 'Tagging MASKOFF Models in your content',
   influ_req: 'Apply for Influencer badge', influ_sent: 'Application sent', influ_toast: 'Application sent. We\'ll check your account and let you know by email.', influ_pending: 'Application under review',
   binfo_1: 'Badges are **NOT mandatory**. Every model gets job opportunities without a badge too.', binfo_2: 'Badges are available in **limited numbers**, so not everyone can get the highest levels.', binfo_3: 'The aim is not to leave anyone out, but to help those who want **extra attention** stand out more easily.',
-  badge_q: 'Have a question about a badge?', write_us: 'Write to us!', no_badge: 'You have no active badge. Badges are optional – pick one if you\'d like to stand out.',
-  bot_visible: 'You can boost your profile with a badge (optional):\n• Influencer – free, from 10,000 followers\n• Viral – from {v}\n• Bronze – from {a}\n• Silver – from {b}\n• Gold – from {c}\n• Diamond – from {d} (maximum visibility)\nPrices are for 2 months. A 100% complete profile helps a lot too.'
+  badge_q: 'Have a question about a badge?', write_us: 'Write to us!', no_badge: 'You have no active badge. Pick one to stand out.',
+  bot_visible: 'You can boost your profile with a badge:\n• Influencer – free, from 10,000 followers\n• Viral – from {v}\n• Bronze – from {a}\n• Silver – from {b}\n• Gold – from {c}\n• Diamond – from {d} (maximum visibility)\nPrices are for 2 months. A 100% complete profile helps a lot too.'
 },
 ro: {
+  accept_now: 'Accept', decline_now: 'Nu accept', inq_intro: 'Clienți care ar lucra cu tine pe baza profilului. Marchează dacă accepți – ca să știi mereu unde ești.',
   pk_std_head: '10–15 poze de portofoliu finale', pk_opt_head: '20–25 poze de portofoliu finale',
   pk_std_1: '**Fotograf profesionist** pentru portofoliul tău', pk_std_2: '**Studio foto profesionist** cu lumini de studio și echipament complet', pk_std_3: '**Mentor de modeling și workshop** pentru exersarea pozelor, a ținutei și a expresiilor', pk_std_4: '**Styling** pentru propriile tale haine', pk_std_5: '**Coafor** pentru coafura ta', pk_std_6: '**Make-up artist** pentru pregătirea dinaintea ședinței', pk_std_7: '**Ședință în 3 ținute proprii** – streetwear, casual și elegant', pk_std_8: '**Pachet cadou:** produse Monster, diplomă de participare MASKOFF Models semnată, accesorii', pk_std_9: '**Video tutorial de 10 minute** după workshop',
   pk_opt_1: '**Fotograf profesionist** pentru portofoliul tău', pk_opt_2: '**Studio foto profesionist** cu lumini de studio și echipament complet', pk_opt_3: '**Concept foto personalizat** pentru stilul tău și domeniul ales', pk_opt_4: '**Mentorat personalizat** și exersarea pozelor cu un mentor', pk_opt_5: '**Styling complet** pentru fiecare ținută', pk_opt_6: '**Coafor** pentru coafura ta', pk_opt_7: '**Machiaj pentru fiecare ținută** de la make-up artist', pk_opt_8: '**Ședință în 3–5 ținute proprii**, cu mai multe fundaluri', pk_opt_9: '**Pachet cadou:** produse Monster, diplomă de participare MASKOFF Models semnată, accesorii', pk_opt_10: '**Video tutorial de 10 minute** după workshop', pk_opt_11: '**3 luni de insignă Aur** în cazul unui acord separat pentru platformă – profilul tău apare mai sus în listă fără cost',
   faq: 'Întrebări frecvente', faq_q1: 'Când primesc pozele?', faq_a1: 'În cel mult 30 de zile lucrătoare, socotite de la prima zi lucrătoare după ședință. Modul de predare, retușul, locația și durata estimată le stabilim în scris înainte de comandă.',
   faq_q2: 'Pot folosi pozele la alte agenții?', faq_a2: 'Da, poți folosi pozele finale în portofoliul tău și le poți prezenta și altor firme. Ședința nu implică exclusivitate.',
   faq_q3: 'Trebuie să mă înregistrez pe platformă?', faq_a3: 'Ședința poate fi comandată separat. Apariția pe site se stabilește separat. Prețurile afișate sunt costurile totale ale pachetelor. Nu garantăm joburi de modeling sau venituri.',
-  badge_intro: 'Opțional – vizibilitate extra, mai multe oportunități. Insigna îți evidențiază profilul și apare imediat după plată.',
+  badge_intro: 'Vizibilitate extra, mai multe oportunități. Insigna îți evidențiază profilul și apare imediat după plată.',
   tier_influ: 'Influencer', tier_viral: 'Viral', tier_bronz: 'Bronz', tier_ezust: 'Argint', tier_arany: 'Aur', tier_gyemant: 'Diamant', free: 'Gratuit',
   tier_influ_f1: 'Vizibilitate extra pe platformă', tier_influ_f2: 'Te ajută să ajungi mai repede la oportunități',
   tier_viral_f1: 'Evidențiere ușoară în căutări (cca +10% acoperire)', tier_viral_f2: 'Mai multe apariții în recomandări', tier_viral_f3: 'Profilul tău apare ca nou în liste',
@@ -826,17 +833,18 @@ ro: {
   influ_cond_short: '10.000 de urmăritori sau un video viral MASKOFF lunar', influ_cond_t: 'Condiții', influ_c1: 'Minimum 10.000 de urmăritori pe TikTok sau Instagram', influ_c2: '2–3 videoclipuri sau story-uri pe lună despre MASKOFF Models', influ_c3: 'Etichetarea MASKOFF Models în conținut',
   influ_req: 'Solicit insigna Influencer', influ_sent: 'Solicitare trimisă', influ_toast: 'Solicitare trimisă. Îți verificăm contul și te anunțăm pe e-mail.', influ_pending: 'Solicitare în evaluare',
   binfo_1: 'Insignele **NU sunt obligatorii**. Fiecare model primește oportunități de lucru și fără insignă.', binfo_2: 'Insignele sunt disponibile în **număr limitat**, așa că nu toată lumea poate primi nivelurile cele mai înalte.', binfo_3: 'Scopul nu este ca cineva să rămână pe dinafară, ci ca cei care vor **atenție extra** să iasă mai ușor în evidență.',
-  badge_q: 'Ai o întrebare despre o insignă?', write_us: 'Scrie-ne!', no_badge: 'Nu ai o insignă activă. Insignele sunt opționale – alege una dacă vrei să ieși în evidență.',
-  bot_visible: 'Îți poți evidenția profilul cu o insignă (opțional):\n• Influencer – gratuit, de la 10.000 de urmăritori\n• Viral – de la {v}\n• Bronz – de la {a}\n• Argint – de la {b}\n• Aur – de la {c}\n• Diamant – de la {d} (vizibilitate maximă)\nPrețurile sunt pentru 2 luni. Ajută mult și un profil completat 100%.'
+  badge_q: 'Ai o întrebare despre o insignă?', write_us: 'Scrie-ne!', no_badge: 'Nu ai o insignă activă. Alege una ca să ieși în evidență.',
+  bot_visible: 'Îți poți evidenția profilul cu o insignă:\n• Influencer – gratuit, de la 10.000 de urmăritori\n• Viral – de la {v}\n• Bronz – de la {a}\n• Argint – de la {b}\n• Aur – de la {c}\n• Diamant – de la {d} (vizibilitate maximă)\nPrețurile sunt pentru 2 luni. Ajută mult și un profil completat 100%.'
 },
 sk: {
+  accept_now: 'Prijímam', decline_now: 'Neprijímam', inq_intro: 'Klienti, ktorí by s tebou chceli spolupracovať na základe profilu. Označ, či prijímaš – vždy budeš vedieť, kde si.',
   pk_std_head: '10–15 hotových portfóliových fotiek', pk_opt_head: '20–25 hotových portfóliových fotiek',
   pk_std_1: '**Profesionálny fotograf** na tvoje portfólio', pk_std_2: '**Profesionálne fotoštúdio** so štúdiovým svetlom a kompletným vybavením', pk_std_3: '**Modelingový mentor a workshop** na nácvik póz, držania tela a výrazov', pk_std_4: '**Styling** tvojho vlastného oblečenia', pk_std_5: '**Kaderník** na úpravu vlasov', pk_std_6: '**Vizážistka** na prípravu pred fotením', pk_std_7: '**Fotenie v 3 vlastných outfitoch** – streetwear, každodenný a elegantný', pk_std_8: '**Darčekový balíček:** produkty Monster, podpísaný certifikát MASKOFF Models, doplnky', pk_std_9: '**10-minútové výukové video** po workshope',
   pk_opt_1: '**Profesionálny fotograf** na tvoje portfólio', pk_opt_2: '**Profesionálne fotoštúdio** so štúdiovým svetlom a kompletným vybavením', pk_opt_3: '**Vlastný koncept fotenia** podľa tvojho štýlu a zvolenej oblasti modelingu', pk_opt_4: '**Osobný mentoring** a nácvik póz s mentorom', pk_opt_5: '**Kompletný styling** ku každému outfitu', pk_opt_6: '**Kaderník** na úpravu vlasov', pk_opt_7: '**Make-up ku každému outfitu** od vizážistky', pk_opt_8: '**Fotenie v 3–5 vlastných outfitoch** s viacerými pozadiami', pk_opt_9: '**Darčekový balíček:** produkty Monster, podpísaný certifikát MASKOFF Models, doplnky', pk_opt_10: '**10-minútové výukové video** po workshope', pk_opt_11: '**3 mesiace Zlatého odznaku** pri samostatnej dohode o platforme – tvoj profil bude bez poplatku vyššie v zozname',
   faq: 'Časté otázky', faq_q1: 'Kedy dostanem fotky?', faq_a1: 'Najneskôr do 30 pracovných dní od prvého pracovného dňa po fotení. Spôsob odovzdania, retuš, miesto a predpokladanú dĺžku fotenia dohodneme písomne pred objednávkou.',
   faq_q2: 'Môžem fotky použiť aj v inej agentúre?', faq_a2: 'Áno, hotové fotky môžeš použiť vo vlastnom portfóliu a ukázať ich aj iným firmám. Fotenie nie je spojené s exkluzivitou.',
   faq_q3: 'Musím sa registrovať na platforme?', faq_a3: 'Fotenie sa dá objednať samostatne. O zobrazení na webe sa dohodneme zvlášť. Uvedené ceny sú celkové ceny balíkov. Modelingovú prácu ani príjem negarantujeme.',
-  badge_intro: 'Nepovinné – viac viditeľnosti, viac príležitostí. Odznak zvýrazní tvoj profil a zobrazí sa hneď po zaplatení.',
+  badge_intro: 'Viac viditeľnosti, viac príležitostí. Odznak zvýrazní tvoj profil a zobrazí sa hneď po zaplatení.',
   tier_influ: 'Influencer', tier_viral: 'Virál', tier_bronz: 'Bronzový', tier_ezust: 'Strieborný', tier_arany: 'Zlatý', tier_gyemant: 'Diamantový', free: 'Zadarmo',
   tier_influ_f1: 'Extra viditeľnosť na platforme', tier_influ_f2: 'Pomáha ti rýchlejšie sa dostať k príležitostiam',
   tier_viral_f1: 'Mierne zvýraznenie vo vyhľadávaní (cca +10 % dosah)', tier_viral_f2: 'Viac zobrazení v odporúčaniach', tier_viral_f3: 'Tvoj profil sa v zoznamoch zobrazuje ako nový',
@@ -847,8 +855,8 @@ sk: {
   influ_cond_short: '10 000 sledovateľov alebo mesačné virálne video MASKOFF', influ_cond_t: 'Podmienky', influ_c1: 'Minimálne 10 000 sledovateľov na TikToku alebo Instagrame', influ_c2: '2–3 videá alebo stories mesačne o MASKOFF Models', influ_c3: 'Označenie MASKOFF Models v obsahu',
   influ_req: 'Požiadať o Influencer odznak', influ_sent: 'Žiadosť odoslaná', influ_toast: 'Žiadosť odoslaná. Skontrolujeme tvoj účet a dáme ti vedieť e-mailom.', influ_pending: 'Žiadosť sa posudzuje',
   binfo_1: 'Odznaky **NIE sú povinné**. Každá modelka dostáva pracovné príležitosti aj bez odznaku.', binfo_2: 'Odznaky sú dostupné v **obmedzenom počte**, takže najvyššie úrovne nemôže dostať každý.', binfo_3: 'Cieľom nie je, aby niekto zostal bokom, ale aby tí, ktorí chcú **extra pozornosť**, ľahšie vynikli.',
-  badge_q: 'Máš otázku k odznaku?', write_us: 'Napíš nám!', no_badge: 'Nemáš aktívny odznak. Odznaky sú nepovinné – vyber si, ak chceš vyniknúť.',
-  bot_visible: 'Profil môžeš zvýrazniť odznakom (nepovinné):\n• Influencer – zadarmo, od 10 000 sledovateľov\n• Virál – od {v}\n• Bronzový – od {a}\n• Strieborný – od {b}\n• Zlatý – od {c}\n• Diamantový – od {d} (maximálna viditeľnosť)\nCeny sú na 2 mesiace. Veľmi pomôže aj profil vyplnený na 100 %.'
+  badge_q: 'Máš otázku k odznaku?', write_us: 'Napíš nám!', no_badge: 'Nemáš aktívny odznak. Vyber si jeden a vynikni.',
+  bot_visible: 'Profil môžeš zvýrazniť odznakom:\n• Influencer – zadarmo, od 10 000 sledovateľov\n• Virál – od {v}\n• Bronzový – od {a}\n• Strieborný – od {b}\n• Zlatý – od {c}\n• Diamantový – od {d} (maximálna viditeľnosť)\nCeny sú na 2 mesiace. Veľmi pomôže aj profil vyplnený na 100 %.'
 }
 };
 for (var l in X) Object.assign(I[l], X[l]);
@@ -929,6 +937,15 @@ for (var l in X) Object.assign(I[l], X[l]);
   var TIERS = [
     { id: 'influ', col: '#3BC9DB', feats: 2, free: true }, { id: 'viral', col: '#F28C28', feats: 3 }, { id: 'bronz', col: 'var(--bronze)', feats: 3 },
     { id: 'ezust', col: 'var(--silver)', feats: 3 }, { id: 'arany', col: 'var(--gold)', feats: 4 }, { id: 'gyemant', col: '#4F8BFF', feats: 4 }];
+  var TIER_IC = {
+    influ: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+    viral: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-4.6.2 1.6 1 2.6 2 3-.6-2.8.1-5.8.8-8.4z"/>',
+    bronz: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+    ezust: '<circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7 4.5-2.5 4.5 2.5L15 14"/>',
+    arany: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+    gyemant: '<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>'
+  };
+  function tierIcon(id, size) { return '<svg width="' + (size || 16) + '" height="' + (size || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + TIER_IC[id] + '</svg>'; }
   function tierOf(id) { return TIERS.filter(function (x) { return x.id === id; })[0]; }
   var DURS = [{ id: '2', m: 2 }, { id: '6', m: 6 }, { id: '12', m: 12 }, { id: '24', m: 24 }];
   var BPRICES = { viral: { 2: 7990, 6: 12990, 12: 19990, 24: 26990 }, bronz: { 2: 14990, 6: 24990, 12: 39990, 24: 69990 }, ezust: { 2: 24990, 6: 39990, 12: 64990, 24: 109990 }, arany: { 2: 39990, 6: 69990, 12: 119990, 24: 189990 }, gyemant: { 2: 69990, 6: 119990, 12: 199990, 24: 349990 } };
@@ -1216,7 +1233,7 @@ for (var l in X) Object.assign(I[l], X[l]);
       (list.length ? '<div class="stack" style="gap:10px">' + list.map(function (q) {
         var st = inqStatus(q), d = new Date(q.date + 'T12:00');
         return '<article class="card inq2"><div class="date-box" style="width:60px"><div class="d">' + d.getDate() + '</div><div class="m">' + esc(fmtDate(q.date, { month: 'short' })) + '</div></div><div style="min-width:0"><h3 style="font-size:16px">' + esc(q.title) + '</h3><div class="small muted" style="margin-top:4px">' + esc(q.client) + ' · ' + esc(q.type) + ' · ' + esc(q.place) + ' · ' + esc(q.time) + '</div><p class="small text-2" style="margin-top:8px;line-height:1.55">' + esc(q.desc) + '</p></div>' +
-          '<div class="tick-col"><button type="button" class="tick yes' + (st === 'accepted' ? ' on' : '') + '" data-act="inqset" data-id="' + q.id + '" data-v="accepted" aria-pressed="' + (st === 'accepted') + '">' + I.check + esc(t('accepted')) + '</button><button type="button" class="tick no' + (st === 'declined' ? ' on' : '') + '" data-act="inqset" data-id="' + q.id + '" data-v="declined" aria-pressed="' + (st === 'declined') + '">' + I.x + esc(t('declined')) + '</button></div></article>';
+          '<div class="tick-col"><button type="button" class="tick yes' + (st === 'accepted' ? ' on' : '') + '" data-act="inqset" data-id="' + q.id + '" data-v="accepted" aria-pressed="' + (st === 'accepted') + '">' + I.check + esc(st === 'new' ? t('accept_now') : t('accepted')) + '</button><button type="button" class="tick no' + (st === 'declined' ? ' on' : '') + '" data-act="inqset" data-id="' + q.id + '" data-v="declined" aria-pressed="' + (st === 'declined') + '">' + I.x + esc(st === 'new' ? t('decline_now') : t('declined')) + '</button></div></article>';
       }).join('') + '</div>' : '<div class="card muted" style="text-align:center;padding:40px">' + esc(t('nothing_here')) + '</div>');
   }
 
@@ -1242,17 +1259,17 @@ for (var l in X) Object.assign(I[l], X[l]);
   function vBadge() {
     var tr = tierOf(S.tier), paid = !tr.free, total = paid ? BPRICES[S.tier][S.dur] : 0, dur = DURS.filter(function (d) { return d.id === S.dur; })[0];
     var start = D.badge && D.badge.until ? new Date(D.badge.until + 'T12:00') : new Date(); var exp = new Date(start); exp.setMonth(exp.getMonth() + dur.m);
-    var cur = D.badge ? '<div class="card row between wrap" style="gap:12px;border-color:' + tierOf(D.badge.tier).col + '"><div class="row"><span class="tier-dot" style="background:' + tierOf(D.badge.tier).col + '"></span><div><div class="xs muted">' + esc(t('current_badge')) + '</div><div style="font-size:18px;font-weight:600">' + esc(t('tier_' + D.badge.tier)) + '</div></div></div><div class="xs muted">' + esc(D.badge.until ? t('valid_until', { d: fmtDate(D.badge.until, { year: 'numeric', month: 'long', day: 'numeric' }) }) : t('influ_pending')) + '</div></div>' :
+    var cur = D.badge ? '<div class="card row between wrap" style="gap:12px;border-color:' + tierOf(D.badge.tier).col + '"><div class="row"><span class="tier-dot" style="background:' + tierOf(D.badge.tier).col + '">' + tierIcon(D.badge.tier, 22) + '</span><div><div class="xs muted">' + esc(t('current_badge')) + '</div><div style="font-size:18px;font-weight:600">' + esc(t('tier_' + D.badge.tier)) + '</div></div></div><div class="xs muted">' + esc(D.badge.until ? t('valid_until', { d: fmtDate(D.badge.until, { year: 'numeric', month: 'long', day: 'numeric' }) }) : t('influ_pending')) + '</div></div>' :
       '<div class="card small muted">' + esc(t('no_badge')) + '</div>';
     var cards = TIERS.map(function (x) {
       var on = S.tier === x.id, feats = [];
       for (var i = 1; i <= x.feats; i++) feats.push('<li>' + esc(t('tier_' + x.id + '_f' + i)) + '</li>');
       var price = x.free ? '<div class="bt-price" style="color:' + x.col + '">' + esc(t('free')) + '</div><div class="xs muted" style="line-height:1.45">' + esc(t('influ_cond_short')) + '</div>' :
         '<div class="bt-prices">' + DURS.map(function (d) { return '<div><span style="color:' + x.col + '">' + esc(t('dur_' + d.id)) + '</span><b>' + ft(BPRICES[x.id][d.id]) + '</b></div>'; }).join('') + '</div>';
-      return '<button type="button" class="btier' + (on ? ' on' : '') + (x.id === 'gyemant' ? ' dia' : '') + '" data-act="tier" data-v="' + x.id + '" aria-pressed="' + on + '" style="--tc:' + x.col + '"><span class="bt-name">' + esc(t('tier_' + x.id)) + '</span><ul>' + feats.join('') + '</ul>' + price + '</button>';
+      return '<button type="button" class="btier' + (on ? ' on' : '') + (x.id === 'gyemant' ? ' dia' : '') + '" data-act="tier" data-v="' + x.id + '" aria-pressed="' + on + '" style="--tc:' + x.col + '"><span class="bt-name">' + tierIcon(x.id, 15) + esc(t('tier_' + x.id)) + '</span><ul>' + feats.join('') + '</ul>' + price + '</button>';
     }).join('');
     var side = tr.free ?
-      '<aside class="card stack badge-side"><h2 style="font-size:16px">' + esc(t('tier_influ')) + '</h2><div class="xs muted">' + esc(t('influ_cond_t')) + '</div><ul class="cond">' + [1, 2, 3].map(function (i) { return '<li>' + esc(t('influ_c' + i)) + '</li>'; }).join('') + '</ul>' +
+      '<aside class="card stack badge-side"><h2 class="row" style="font-size:16px;gap:8px;color:#3BC9DB">' + tierIcon('influ', 18) + esc(t('tier_influ')) + '</h2><div class="xs muted">' + esc(t('influ_cond_t')) + '</div><ul class="cond">' + [1, 2, 3].map(function (i) { return '<li>' + esc(t('influ_c' + i)) + '</li>'; }).join('') + '</ul>' +
         '<button type="button" class="btn btn-primary btn-block" data-act="influreq" style="min-height:50px"' + (D.influReq ? ' disabled' : '') + '>' + esc(D.influReq ? t('influ_sent') : t('influ_req')) + '</button></aside>' :
       '<aside class="card stack badge-side"><h2 style="font-size:16px">' + esc(t('summary')) + '</h2><div><div class="xs muted" style="margin-bottom:8px">' + esc(t('duration')) + '</div><div class="durs">' + DURS.map(function (d) { var o = S.dur === d.id; return '<button type="button" class="opt' + (o ? ' on' : '') + '" data-act="dur" data-v="' + d.id + '" aria-pressed="' + o + '"><span class="p">' + esc(t('dur_' + d.id)) + '</span><span class="n">' + ft(BPRICES[S.tier][d.id]) + '</span></button>'; }).join('') + '</div></div>' +
         '<div class="sum-row"><span>' + esc(t('nav_badge')) + '</span><b>' + esc(t('tier_' + S.tier)) + ' · ' + esc(t('dur_' + S.dur)) + '</b></div><div class="sum-row"><span>' + esc(t('valid_to')) + '</span><b class="accent">' + esc(exp.toLocaleDateString(LOCALE[D.lang], { year: 'numeric', month: 'long', day: 'numeric' })) + '</b></div>' +
@@ -1260,7 +1277,7 @@ for (var l in X) Object.assign(I[l], X[l]);
         '<button type="button" class="btn btn-primary btn-block" data-act="paybadge" style="min-height:50px">' + esc(t('pay_card')) + '</button><p class="xs muted" style="line-height:1.5">' + esc(t('badge_note')) + '</p></aside>';
     return '<div class="page-h"><div><h1>' + esc(t('nav_badge')) + '</h1><p>' + esc(t('badge_intro')) + '</p></div></div>' + cur +
       '<div class="badge-layout" style="margin-top:20px"><div class="btiers">' + cards + '</div>' + side + '</div>' +
-      '<div class="binfo">' + [1, 2, 3].map(function (i) { return '<div><span class="i">i</span><p>' + md(t('binfo_' + i)) + '</p></div>'; }).join('') + '</div>' +
+      '<div class="binfo">' + [2, 3].map(function (i) { return '<div><span class="i">i</span><p>' + md(t('binfo_' + i)) + '</p></div>'; }).join('') + '</div>' +
       '<p class="small muted" style="margin-top:14px">' + esc(t('badge_q')) + ' <button type="button" class="linkbtn" data-act="chat">' + esc(t('write_us')) + '</button></p>';
   }
 
