@@ -926,18 +926,58 @@ for (var l in X) Object.assign(I[l], X[l]);
   var SHOOT_DAYS = ['2027-01-10', '2027-01-24'], HOURS = [10, 11, 12, 13, 14, 15, 16, 17];
   var OCC = { '2027-01-10': { 10: 4, 11: 3, 12: 2, 13: 1, 14: 0, 15: 2, 16: 4, 17: 1 }, '2027-01-24': { 10: 1, 11: 0, 12: 0, 13: 3, 14: 2, 15: 0, 16: 1, 17: 0 } };
   var INQ = [
-    { id: 'i1', date: '2027-01-14', title: 'Reklámkampány – tavaszi kollekció', client: 'Ruházati márka', type: 'Fotózás', place: 'Budapest, stúdió', time: '9:00–17:00', desc: 'Online és közösségimédia-kampány a tavaszi kollekcióhoz. 3–4 szett, a ruhákat és a sminket az ügyfél biztosítja.' },
-    { id: 'i2', date: '2027-01-12', title: 'Téli divatkampány', client: 'Divatwebshop', type: 'Fotózás', place: 'Budapest, külső helyszín', time: '10:00–14:00', desc: 'Téli kabátkollekció fotózása utcai helyszínen. 168 cm feletti női modellt keresnek.' },
-    { id: 'i3', date: '2027-01-18', title: 'Szépségápolási influenszer kampány', client: 'Kozmetikai márka', type: 'Social media', place: 'Otthonról', time: '3 rövid videó, 2 héten belül', desc: '3 db 15–30 másodperces videó a saját Instagram- és TikTok-fiókodra, a termékeket postán küldik.' },
-    { id: 'i4', date: '2026-12-12', title: 'Katalógusfotózás', client: 'Cipőmárka', type: 'Fotózás', place: 'Győr', time: '1 nap', desc: 'Lábbeli-katalógus fotózása, utazás saját költségen.' }
+    { id: 'i1', date: '2027-01-14',
+      title: { hu: 'Reklámkampány – tavaszi kollekció', en: 'Advertising campaign – spring collection', ro: 'Campanie publicitară – colecția de primăvară', sk: 'Reklamná kampaň – jarná kolekcia' },
+      client: { hu: 'Ruházati márka', en: 'Clothing brand', ro: 'Brand de îmbrăcăminte', sk: 'Odevná značka' },
+      type: { hu: 'Fotózás', en: 'Photo shoot', ro: 'Ședință foto', sk: 'Fotenie' },
+      place: { hu: 'Budapest, stúdió', en: 'Budapest, studio', ro: 'Budapesta, studio', sk: 'Budapešť, štúdio' },
+      time: '9:00–17:00',
+      desc: { hu: 'Online és közösségimédia-kampány a tavaszi kollekcióhoz. 3–4 szett, a ruhákat és a sminket az ügyfél biztosítja.', en: 'Online and social media campaign for the spring collection. 3–4 outfits; the client provides the clothes and make-up.', ro: 'Campanie online și pe rețelele sociale pentru colecția de primăvară. 3–4 ținute; hainele și machiajul sunt asigurate de client.', sk: 'Online kampaň a kampaň na sociálnych sieťach k jarnej kolekcii. 3–4 outfity, oblečenie a make-up zabezpečí klient.' } },
+    { id: 'i2', date: '2027-01-12',
+      title: { hu: 'Téli divatkampány', en: 'Winter fashion campaign', ro: 'Campanie de modă de iarnă', sk: 'Zimná módna kampaň' },
+      client: { hu: 'Divatwebshop', en: 'Fashion webshop', ro: 'Magazin online de modă', sk: 'Módny e-shop' },
+      type: { hu: 'Fotózás', en: 'Photo shoot', ro: 'Ședință foto', sk: 'Fotenie' },
+      place: { hu: 'Budapest, külső helyszín', en: 'Budapest, outdoor location', ro: 'Budapesta, locație exterioară', sk: 'Budapešť, exteriér' },
+      time: '10:00–14:00',
+      desc: { hu: 'Téli kabátkollekció fotózása utcai helyszínen. 168 cm feletti női modellt keresnek.', en: 'Shoot of a winter coat collection on a street location. They are looking for a female model over 168 cm.', ro: 'Ședință foto pentru o colecție de paltoane de iarnă, pe stradă. Se caută un model feminin de peste 168 cm.', sk: 'Fotenie zimnej kolekcie kabátov v uliciach. Hľadajú modelku vyššiu ako 168 cm.' } },
+    { id: 'i3', date: '2027-01-18',
+      title: { hu: 'Szépségápolási influenszer kampány', en: 'Beauty influencer campaign', ro: 'Campanie de influencer pentru produse de înfrumusețare', sk: 'Influencerská kampaň pre kozmetickú značku' },
+      client: { hu: 'Kozmetikai márka', en: 'Cosmetics brand', ro: 'Brand de cosmetice', sk: 'Kozmetická značka' },
+      type: { hu: 'Social media', en: 'Social media', ro: 'Social media', sk: 'Sociálne siete' },
+      place: { hu: 'Otthonról', en: 'From home', ro: 'De acasă', sk: 'Z domu' },
+      time: { hu: '3 rövid videó, 2 héten belül', en: '3 short videos within 2 weeks', ro: '3 videoclipuri scurte în 2 săptămâni', sk: '3 krátke videá do 2 týždňov' },
+      desc: { hu: '3 db 15–30 másodperces videó a saját Instagram- és TikTok-fiókodra, a termékeket postán küldik.', en: '3 videos of 15–30 seconds for your own Instagram and TikTok accounts; the products are sent by post.', ro: '3 videoclipuri de 15–30 de secunde pentru conturile tale de Instagram și TikTok; produsele îți sunt trimise prin poștă.', sk: '3 videá po 15–30 sekúnd na tvoj Instagram a TikTok, produkty ti pošlú poštou.' } },
+    { id: 'i4', date: '2026-12-12',
+      title: { hu: 'Katalógusfotózás', en: 'Catalogue shoot', ro: 'Ședință foto pentru catalog', sk: 'Katalógové fotenie' },
+      client: { hu: 'Cipőmárka', en: 'Footwear brand', ro: 'Brand de încălțăminte', sk: 'Obuvnícka značka' },
+      type: { hu: 'Fotózás', en: 'Photo shoot', ro: 'Ședință foto', sk: 'Fotenie' },
+      place: { hu: 'Győr', en: 'Győr', ro: 'Győr', sk: 'Győr (Ráb)' },
+      time: { hu: '1 nap', en: '1 day', ro: '1 zi', sk: '1 deň' },
+      desc: { hu: 'Lábbeli-katalógus fotózása, utazás saját költségen.', en: 'Footwear catalogue shoot; travel at your own expense.', ro: 'Ședință foto pentru un catalog de încălțăminte; transportul pe cheltuiala proprie.', sk: 'Fotenie katalógu obuvi, cestovanie na vlastné náklady.' } }
   ];
   var OPPS_DEFAULT = [
-    { id: 'o1', type: 'Munka', paid: true, title: 'Női modellt keresünk ékszer-termékfotózásra', group: 'Modellmunkák Budapest', loc: 'Budapest, VIII. kerület', when: 'December 22.', posted: '2026-12-19', url: 'https://www.facebook.com/groups/' },
-    { id: 'o2', type: 'Casting', paid: true, title: 'Nyílt casting zenei klipforgatáshoz', group: 'Casting és statiszta munkák', loc: 'Budapest', when: 'December 28., 10:00–16:00', posted: '2026-12-18', url: 'https://www.facebook.com/groups/' },
-    { id: 'o3', type: 'Munka', paid: false, title: 'Instagram-tartalom egy budapesti kávézónak (barter)', group: 'Influenszer együttműködések', loc: 'Budapest, belváros', when: 'Január eleje, rugalmas', posted: '2026-12-17', url: 'https://www.facebook.com/groups/' },
-    { id: 'o4', type: 'Casting', paid: true, title: 'Reklámfilm-casting 18–28 éves szereplőknek', group: 'Casting és statiszta munkák', loc: 'Budapest, Óbuda', when: 'Január 8.', posted: '2026-12-16', url: 'https://www.facebook.com/groups/' },
-    { id: 'o5', type: 'Munka', paid: false, title: 'TFP fotózás portfólióhoz', group: 'Fotósok és modellek', loc: 'Budapest, Margitsziget', when: 'Január 3.', posted: '2026-12-15', url: 'https://www.facebook.com/groups/' }
+    { id: 'o1', type: 'Munka', paid: true, group: 'Modellmunkák Budapest', posted: '2026-12-19', url: 'https://www.facebook.com/groups/',
+      title: { hu: 'Női modellt keresünk ékszer-termékfotózásra', en: 'Female model wanted for a jewellery product shoot', ro: 'Căutăm model feminin pentru o ședință foto de bijuterii', sk: 'Hľadáme modelku na produktové fotenie šperkov' },
+      loc: { hu: 'Budapest, VIII. kerület', en: 'Budapest, District VIII', ro: 'Budapesta, sectorul VIII', sk: 'Budapešť, VIII. obvod' },
+      when: { hu: 'December 22.', en: '22 December', ro: '22 decembrie', sk: '22. decembra' } },
+    { id: 'o2', type: 'Casting', paid: true, group: 'Casting és statiszta munkák', posted: '2026-12-18', url: 'https://www.facebook.com/groups/',
+      title: { hu: 'Nyílt casting zenei klipforgatáshoz', en: 'Open casting for a music video shoot', ro: 'Casting deschis pentru filmarea unui videoclip muzical', sk: 'Otvorený casting na natáčanie hudobného klipu' },
+      loc: { hu: 'Budapest', en: 'Budapest', ro: 'Budapesta', sk: 'Budapešť' },
+      when: { hu: 'December 28., 10:00–16:00', en: '28 December, 10:00–16:00', ro: '28 decembrie, 10:00–16:00', sk: '28. decembra, 10:00–16:00' } },
+    { id: 'o3', type: 'Munka', paid: false, group: 'Influenszer együttműködések', posted: '2026-12-17', url: 'https://www.facebook.com/groups/',
+      title: { hu: 'Instagram-tartalom egy budapesti kávézónak (barter)', en: 'Instagram content for a Budapest café (barter)', ro: 'Conținut de Instagram pentru o cafenea din Budapesta (barter)', sk: 'Obsah na Instagram pre budapeštiansku kaviareň (barter)' },
+      loc: { hu: 'Budapest, belváros', en: 'Budapest, city centre', ro: 'Budapesta, centru', sk: 'Budapešť, centrum' },
+      when: { hu: 'Január eleje, rugalmas', en: 'Early January, flexible', ro: 'Începutul lui ianuarie, flexibil', sk: 'Začiatok januára, flexibilne' } },
+    { id: 'o4', type: 'Casting', paid: true, group: 'Casting és statiszta munkák', posted: '2026-12-16', url: 'https://www.facebook.com/groups/',
+      title: { hu: 'Reklámfilm-casting 18–28 éves szereplőknek', en: 'Commercial casting for performers aged 18–28', ro: 'Casting pentru spot publicitar, actori între 18 și 28 de ani', sk: 'Casting do reklamy pre účinkujúcich vo veku 18–28 rokov' },
+      loc: { hu: 'Budapest, Óbuda', en: 'Budapest, Óbuda', ro: 'Budapesta, Óbuda', sk: 'Budapešť, Óbuda' },
+      when: { hu: 'Január 8.', en: '8 January', ro: '8 ianuarie', sk: '8. januára' } },
+    { id: 'o5', type: 'Munka', paid: false, group: 'Fotósok és modellek', posted: '2026-12-15', url: 'https://www.facebook.com/groups/',
+      title: { hu: 'TFP fotózás portfólióhoz', en: 'TFP shoot for your portfolio', ro: 'Ședință TFP pentru portofoliu', sk: 'TFP fotenie do portfólia' },
+      loc: { hu: 'Budapest, Margitsziget', en: 'Budapest, Margaret Island', ro: 'Budapesta, Insula Margareta', sk: 'Budapešť, Margitin ostrov' },
+      when: { hu: 'Január 3.', en: '3 January', ro: '3 ianuarie', sk: '3. januára' } }
   ];
+  function tr(x, lang) { if (x == null) return ''; if (typeof x === 'string') return x; return x[lang || D.lang] || x.hu || ''; }
   var PHOTOS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'];
   var TIERS = [
     { id: 'influ', col: '#3BC9DB', feats: 2, free: true }, { id: 'viral', col: '#F28C28', feats: 3 }, { id: 'bronz', col: 'var(--bronze)', feats: 3 },
@@ -979,7 +1019,7 @@ for (var l in X) Object.assign(I[l], X[l]);
   /* ================= persistent model state ================= */
   function defaults() {
     return {
-      v: 3, lang: detectLang(), plan: 'opt', planOk: false, basePrice: 145000, paidParts: 0, upgraded: false,
+      v: 4, lang: detectLang(), plan: 'opt', planOk: false, basePrice: 145000, paidParts: 0, upgraded: false,
       payments: [{ d: '2026-12-06', item: 'pay_item_deposit', amount: DEPOSIT, method: 'pay_m_cash', inv: 'MSK-2026-0412' }],
       invNo: 413, contract: 'none', contractFile: '', contractDate: '', avail: false, booking: null,
       photoSel: [], photoProfile: null, photoSaved: false, inqSt: {}, saved: {}, read: false, badge: null,
@@ -988,7 +1028,7 @@ for (var l in X) Object.assign(I[l], X[l]);
     };
   }
   var D = store.get('state', null);
-  if (!D || D.v !== 3) D = defaults();
+  if (!D || D.v !== 4) { var keepLang = D && D.lang; D = defaults(); if (keepLang) D.lang = keepLang; }
   function save() { store.set('state', D); }
 
   /* derived */
@@ -1247,7 +1287,7 @@ for (var l in X) Object.assign(I[l], X[l]);
       '<div class="role-switch filt" style="margin-bottom:18px">' + tabs.map(function (x) { var on = S.inqFilter === x[0]; return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="inqf" data-v="' + x[0] + '" aria-pressed="' + on + '">' + esc(x[1]) + (x[0] === 'new' && newInq() ? ' · ' + newInq() : '') + '</button>'; }).join('') + '</div>' +
       (list.length ? '<div class="stack" style="gap:10px">' + list.map(function (q) {
         var st = inqStatus(q), d = new Date(q.date + 'T12:00');
-        return '<article class="card inq2"><div class="date-box" style="width:60px"><div class="d">' + d.getDate() + '</div><div class="m">' + esc(fmtDate(q.date, { month: 'short' })) + '</div></div><div style="min-width:0"><h3 style="font-size:16px">' + esc(q.title) + '</h3><div class="small muted" style="margin-top:4px">' + esc(q.client) + ' · ' + esc(q.type) + ' · ' + esc(q.place) + ' · ' + esc(q.time) + '</div><p class="small text-2" style="margin-top:8px;line-height:1.55">' + esc(q.desc) + '</p></div>' +
+        return '<article class="card inq2"><div class="date-box" style="width:60px"><div class="d">' + d.getDate() + '</div><div class="m">' + esc(fmtDate(q.date, { month: 'short' })) + '</div></div><div style="min-width:0"><h3 style="font-size:16px">' + esc(tr(q.title)) + '</h3><div class="small muted" style="margin-top:4px">' + esc(tr(q.client)) + ' · ' + esc(tr(q.type)) + ' · ' + esc(tr(q.place)) + ' · ' + esc(tr(q.time)) + '</div><p class="small text-2" style="margin-top:8px;line-height:1.55">' + esc(tr(q.desc)) + '</p></div>' +
           '<div class="tick-col"><button type="button" class="tick yes' + (st === 'accepted' ? ' on' : '') + '" data-act="inqset" data-id="' + q.id + '" data-v="accepted" aria-pressed="' + (st === 'accepted') + '">' + I.check + esc(st === 'new' ? t('accept_now') : t('accepted')) + '</button><button type="button" class="tick no' + (st === 'declined' ? ' on' : '') + '" data-act="inqset" data-id="' + q.id + '" data-v="declined" aria-pressed="' + (st === 'declined') + '">' + I.x + esc(st === 'new' ? t('decline_now') : t('declined')) + '</button></div></article>';
       }).join('') + '</div>' : '<div class="card muted" style="text-align:center;padding:40px">' + esc(t('nothing_here')) + '</div>');
   }
@@ -1256,7 +1296,7 @@ for (var l in X) Object.assign(I[l], X[l]);
   function oppCard(o, admin) {
     var saved = !!D.saved[o.id];
     return '<article class="card opp"><div class="opp-main"><div class="row wrap" style="gap:8px;margin-bottom:8px"><span class="chip ' + (o.type === 'Casting' ? 'warn' : '') + '">' + esc(admin ? o.type : t(o.type === 'Casting' ? 'type_casting' : 'type_job')) + '</span><span class="chip ' + (o.paid ? 'ok' : '') + '">' + esc(admin ? (o.paid ? 'Fizetett munka' : 'Nem fizetett munka') : t(o.paid ? 'paid_job' : 'unpaid_job')) + '</span>' + (admin ? '<span class="xs muted">' + esc(o.group) + '</span>' : '') + '</div>' +
-      '<h3 style="font-size:17px;line-height:1.35">' + esc(o.title) + '</h3><div class="opp-meta">' + (o.loc ? '<span>' + esc(o.loc) + '</span>' : '') + (o.when ? '<span>' + esc(o.when) + '</span>' : '') + '<span>' + esc(fmtDate(o.posted, { month: 'short', day: 'numeric' })) + '</span></div></div>' +
+      '<h3 style="font-size:17px;line-height:1.35">' + esc(tr(o.title, admin ? 'hu' : null)) + '</h3><div class="opp-meta">' + (o.loc ? '<span>' + esc(tr(o.loc, admin ? 'hu' : null)) + '</span>' : '') + (o.when ? '<span>' + esc(tr(o.when, admin ? 'hu' : null)) + '</span>' : '') + '<span>' + esc(admin ? new Date(o.posted + 'T12:00').toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' }) : fmtDate(o.posted, { month: 'short', day: 'numeric' })) + '</span></div></div>' +
       '<div class="opp-act">' + (admin ? '<button type="button" class="btn btn-sm" data-act="oppdel" data-id="' + o.id + '">Eltávolítás</button>' :
         '<button type="button" class="icon-btn" data-act="oppsave" data-id="' + o.id + '" aria-pressed="' + saved + '" aria-label="' + esc(saved ? t('unsave') : t('save_job')) + '" style="border-color:var(--line-2);' + (saved ? 'color:var(--accent)' : '') + '">' + I.bookmark + '</button>') +
       '<a class="btn ' + (admin ? 'btn-sm' : 'btn-light') + '" href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer">' + esc(admin ? 'Megnyitás' : t('open_job')) + ' ' + I.ext + '</a></div></article>';
