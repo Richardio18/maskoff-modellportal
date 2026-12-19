@@ -482,6 +482,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .tier-dot{display:flex;align-items:center;justify-content:center;color:#0b0b0b}
 .bt-name{display:inline-flex;align-items:center;gap:6px}
 .tier-dot{display:flex;align-items:center;justify-content:center;color:#0b0b0b}
+.confirm-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-color:rgba(0,255,244,.45);background:rgba(0,255,244,.05);margin-bottom:14px}
 
 </style>
 </head>
@@ -771,6 +772,7 @@ sk: {
 (function (I) {
 var X = {
 hu: {
+  plan_default_t: 'Az Optimalizált csomag van kiválasztva', plan_default_s: 'Ezt javasoljuk ({a}): több kép, több szett és 3 hónap Arany badge. Erősítsd meg, vagy ha olcsóbbat szeretnél, válts a Standardra ({b}). Az első részlet befizetéséig bármikor válthatsz.', confirm_plan: 'Megerősítem', choose_std: 'Inkább a Standardot kérem', preselected: 'Kiválasztva neked', downgrade_btn: 'Váltás Standardra', downgrade_note: 'A Standard {a}-tal olcsóbb, kevesebb képpel és szettel.', downgrade_locked: 'Az első részlet befizetése után a Standardra váltás már csak a chatben, munkatárssal intézhető.', confirm_first: 'Előbb erősítsd meg a csomagodat a fenti kártyán.', n_confirm_plan: 'Erősítsd meg a fotózási csomagodat', plan_ok_toast: 'Megerősítve: {p} csomag.', downgraded_toast: 'Átváltottál a Standard csomagra. Később bármikor visszaválthatsz az Optimalizáltra.',
   accept_now: 'Elfogadom', decline_now: 'Nem fogadom el', inq_intro: 'Ügyfelek, akik a profilod alapján dolgoznának veled. Jelöld, hogy elfogadod-e – így mindig látod, hol tartasz.',
   pk_std_head: '10–15 kész portfóliókép', pk_opt_head: '20–25 kész portfóliókép',
   pk_std_1: '**Profi fotós** a portfóliód elkészítéséhez', pk_std_2: '**Profi fotóstúdió** stúdióvilágítással és a fotózás technikai felszerelésével', pk_std_3: '**Modellmentor és workshop** a pózok, a testtartás és az arckifejezések gyakorlásához', pk_std_4: '**Styling** a saját ruháid összeállításához', pk_std_5: '**Fodrász** a frizurád elkészítéséhez', pk_std_6: '**Sminkes** a fotózás előtti felkészítéshez', pk_std_7: '**Fotózás 3 saját szettben** – streetwear, hétköznapi és elegáns összeállításban', pk_std_8: '**Ajándékcsomag:** Monster márkájú termékek, aláírt MASKOFF Models részvételi oklevél, kiegészítők', pk_std_9: '**10 perces oktatóvideó** a workshop utánra',
@@ -793,6 +795,7 @@ hu: {
   bot_visible: 'A profilodat badge-dzsel tudod kiemelni:\n• Influenszer – ingyenes, 10 000 követőtől\n• Virál – {v}-tól\n• Bronz – {a}-tól\n• Ezüst – {b}-tól\n• Arany – {c}-tól\n• Gyémánt – {d}-tól (maximális láthatóság)\nAz árak 2 hónapra szólnak. Emellett sokat segít, ha az adatlapod 100%-ig ki van töltve.'
 },
 en: {
+  plan_default_t: 'The Optimised package is selected', plan_default_s: 'This is our recommendation ({a}): more photos, more outfits and 3 months of Gold badge. Confirm it, or switch to Standard ({b}) if you prefer a cheaper option. You can switch any time before paying the first installment.', confirm_plan: 'Confirm', choose_std: 'I\'d rather have Standard', preselected: 'Selected for you', downgrade_btn: 'Switch to Standard', downgrade_note: 'Standard is {a} cheaper, with fewer photos and outfits.', downgrade_locked: 'After the first installment, switching to Standard can only be arranged with a team member in the chat.', confirm_first: 'Please confirm your package in the card above first.', n_confirm_plan: 'Confirm your photo shoot package', plan_ok_toast: 'Confirmed: {p} package.', downgraded_toast: 'You switched to Standard. You can switch back to Optimised any time.',
   accept_now: 'Accept', decline_now: 'Decline', inq_intro: 'Clients who\'d like to work with you based on your profile. Mark whether you accept – so you always know where you stand.',
   pk_std_head: '10–15 finished portfolio photos', pk_opt_head: '20–25 finished portfolio photos',
   pk_std_1: '**Professional photographer** for your portfolio', pk_std_2: '**Professional photo studio** with studio lighting and full equipment', pk_std_3: '**Model mentor and workshop** to practise poses, posture and expressions', pk_std_4: '**Styling** of your own outfits', pk_std_5: '**Hairdresser** to do your hair', pk_std_6: '**Make-up artist** to get you ready', pk_std_7: '**Shoot in 3 of your own outfits** – streetwear, casual and elegant', pk_std_8: '**Gift pack:** Monster branded products, signed MASKOFF Models certificate, accessories', pk_std_9: '**10-minute tutorial video** after the workshop',
@@ -815,6 +818,7 @@ en: {
   bot_visible: 'You can boost your profile with a badge:\n• Influencer – free, from 10,000 followers\n• Viral – from {v}\n• Bronze – from {a}\n• Silver – from {b}\n• Gold – from {c}\n• Diamond – from {d} (maximum visibility)\nPrices are for 2 months. A 100% complete profile helps a lot too.'
 },
 ro: {
+  plan_default_t: 'Pachetul Optimizat este selectat', plan_default_s: 'Acesta este recomandarea noastră ({a}): mai multe poze, mai multe ținute și 3 luni de insignă Aur. Confirmă-l sau, dacă vrei o variantă mai ieftină, treci la Standard ({b}). Poți schimba oricând până la plata primei rate.', confirm_plan: 'Confirm', choose_std: 'Prefer Standard', preselected: 'Selectat pentru tine', downgrade_btn: 'Trec la Standard', downgrade_note: 'Standard este cu {a} mai ieftin, cu mai puține poze și ținute.', downgrade_locked: 'După plata primei rate, trecerea la Standard se poate face doar cu un coleg, în chat.', confirm_first: 'Confirmă mai întâi pachetul în cardul de mai sus.', n_confirm_plan: 'Confirmă-ți pachetul foto', plan_ok_toast: 'Confirmat: pachet {p}.', downgraded_toast: 'Ai trecut la Standard. Poți reveni oricând la Optimizat.',
   accept_now: 'Accept', decline_now: 'Nu accept', inq_intro: 'Clienți care ar lucra cu tine pe baza profilului. Marchează dacă accepți – ca să știi mereu unde ești.',
   pk_std_head: '10–15 poze de portofoliu finale', pk_opt_head: '20–25 poze de portofoliu finale',
   pk_std_1: '**Fotograf profesionist** pentru portofoliul tău', pk_std_2: '**Studio foto profesionist** cu lumini de studio și echipament complet', pk_std_3: '**Mentor de modeling și workshop** pentru exersarea pozelor, a ținutei și a expresiilor', pk_std_4: '**Styling** pentru propriile tale haine', pk_std_5: '**Coafor** pentru coafura ta', pk_std_6: '**Make-up artist** pentru pregătirea dinaintea ședinței', pk_std_7: '**Ședință în 3 ținute proprii** – streetwear, casual și elegant', pk_std_8: '**Pachet cadou:** produse Monster, diplomă de participare MASKOFF Models semnată, accesorii', pk_std_9: '**Video tutorial de 10 minute** după workshop',
@@ -837,6 +841,7 @@ ro: {
   bot_visible: 'Îți poți evidenția profilul cu o insignă:\n• Influencer – gratuit, de la 10.000 de urmăritori\n• Viral – de la {v}\n• Bronz – de la {a}\n• Argint – de la {b}\n• Aur – de la {c}\n• Diamant – de la {d} (vizibilitate maximă)\nPrețurile sunt pentru 2 luni. Ajută mult și un profil completat 100%.'
 },
 sk: {
+  plan_default_t: 'Vybraný je Optimalizovaný balík', plan_default_s: 'Toto odporúčame ({a}): viac fotiek, viac outfitov a 3 mesiace Zlatého odznaku. Potvrď ho, alebo ak chceš lacnejší, prejdi na Standard ({b}). Zmeniť môžeš kedykoľvek do zaplatenia prvej splátky.', confirm_plan: 'Potvrdiť', choose_std: 'Radšej chcem Standard', preselected: 'Vybrané pre teba', downgrade_btn: 'Prejsť na Standard', downgrade_note: 'Standard je o {a} lacnejší, s menej fotkami a outfitmi.', downgrade_locked: 'Po zaplatení prvej splátky sa prechod na Standard dá vybaviť len s kolegom v chate.', confirm_first: 'Najprv potvrď svoj balík v karte vyššie.', n_confirm_plan: 'Potvrď svoj balík fotenia', plan_ok_toast: 'Potvrdené: balík {p}.', downgraded_toast: 'Prešla si na Standard. Na Optimalizovaný sa môžeš kedykoľvek vrátiť.',
   accept_now: 'Prijímam', decline_now: 'Neprijímam', inq_intro: 'Klienti, ktorí by s tebou chceli spolupracovať na základe profilu. Označ, či prijímaš – vždy budeš vedieť, kde si.',
   pk_std_head: '10–15 hotových portfóliových fotiek', pk_opt_head: '20–25 hotových portfóliových fotiek',
   pk_std_1: '**Profesionálny fotograf** na tvoje portfólio', pk_std_2: '**Profesionálne fotoštúdio** so štúdiovým svetlom a kompletným vybavením', pk_std_3: '**Modelingový mentor a workshop** na nácvik póz, držania tela a výrazov', pk_std_4: '**Styling** tvojho vlastného oblečenia', pk_std_5: '**Kaderník** na úpravu vlasov', pk_std_6: '**Vizážistka** na prípravu pred fotením', pk_std_7: '**Fotenie v 3 vlastných outfitoch** – streetwear, každodenný a elegantný', pk_std_8: '**Darčekový balíček:** produkty Monster, podpísaný certifikát MASKOFF Models, doplnky', pk_std_9: '**10-minútové výukové video** po workshope',
@@ -955,7 +960,7 @@ for (var l in X) Object.assign(I[l], X[l]);
   var STAGES = ['Foglaló hiányzik', 'Fizetésre vár', 'Szerződésre vár', 'Időpontot kell választani', 'Fotózásra vár', 'Képválasztásra vár', 'Aktív az oldalon'];
   var STAGE_COUNTS = [4, 9, 5, 6, 12, 3, 31];
   var MODELS = [
-    { id: 1, name: 'Popper Petra', email: 'petra@pelda.hu', cat: 'Influenszer', stage: 2, pkg: 'Standard', price: 85000, paid: 15000, next: 'Részletfizetés folyamatban', badge: '', shoot: '' },
+    { id: 1, name: 'Popper Petra', email: 'petra@pelda.hu', cat: 'Influenszer', stage: 2, pkg: 'Optimalizált', price: 145000, paid: 15000, next: 'Csomagját még nem erősítette meg', badge: '', shoot: '' },
     { id: 2, name: 'Példa Anna', email: 'anna@pelda.hu', cat: 'Modell', stage: 2, pkg: 'Optimalizált', price: 145000, paid: 15000, next: 'Fizetés a fotózás előtti napig', badge: '', shoot: '' },
     { id: 3, name: 'Példa Bence', email: 'bence@pelda.hu', cat: 'Modell', stage: 2, pkg: 'Standard', price: 85000, paid: 15000, next: 'Nem fizetett december 12. óta', late: true, badge: '', shoot: '' },
     { id: 4, name: 'Példa Laura', email: 'laura@pelda.hu', cat: 'Modell', stage: 5, pkg: 'Standard', price: 85000, paid: 85000, next: 'Fotózás: január 10., 11:00', badge: '', shoot: 'Jan. 10. 11:00' },
@@ -974,7 +979,7 @@ for (var l in X) Object.assign(I[l], X[l]);
   /* ================= persistent model state ================= */
   function defaults() {
     return {
-      v: 2, lang: detectLang(), plan: 'standard', basePrice: 85000, paidParts: 0, upgraded: false,
+      v: 3, lang: detectLang(), plan: 'opt', planOk: false, basePrice: 145000, paidParts: 0, upgraded: false,
       payments: [{ d: '2026-12-06', item: 'pay_item_deposit', amount: DEPOSIT, method: 'pay_m_cash', inv: 'MSK-2026-0412' }],
       invNo: 413, contract: 'none', contractFile: '', contractDate: '', avail: false, booking: null,
       photoSel: [], photoProfile: null, photoSaved: false, inqSt: {}, saved: {}, read: false, badge: null,
@@ -983,7 +988,7 @@ for (var l in X) Object.assign(I[l], X[l]);
     };
   }
   var D = store.get('state', null);
-  if (!D || D.v !== 2) D = defaults();
+  if (!D || D.v !== 3) D = defaults();
   function save() { store.set('state', D); }
 
   /* derived */
@@ -991,6 +996,7 @@ for (var l in X) Object.assign(I[l], X[l]);
   function paidTotal() { var s = DEPOSIT; for (var i = 0; i < D.paidParts; i++) s += partAmt(i); if (D.upgraded) s += PLANS.opt.price - PLANS.standard.price; return s; }
   function planPrice() { return D.plan ? PLANS[D.plan].price : 0; }
   function balance() { return D.plan ? Math.max(0, planPrice() - paidTotal()) : 0; }
+  function canDowngrade() { return D.plan === 'opt' && !D.upgraded && D.paidParts === 0 && !D.booking; }
   function fullyPaid() { return !!D.plan && balance() === 0; }
   function seatsNeed() { return D.plan ? PLANS[D.plan].seats : 1; }
   function freeSeats(day, h) { var occ = OCC[day][h]; if (D.booking && D.booking.day === day && D.booking.h === h) occ += D.booking.seats; return CAP - occ; }
@@ -999,7 +1005,7 @@ for (var l in X) Object.assign(I[l], X[l]);
   function inqStatus(q) { return D.inqSt[q.id] || (q.id === 'i4' ? 'declined' : 'new'); }
   function newInq() { return INQ.filter(function (q) { return inqStatus(q) === 'new'; }).length; }
   var ISSUES = {
-    'm/shoots': function () { return !D.booking; },
+    'm/shoots': function () { return !D.booking || (D.plan === 'opt' && !D.planOk); },
     'm/profile': function () { return profilePct() < 100; },
     'm/photos': function () { return !D.photoSaved; },
     'm/contract': function () { return D.contract !== 'approved'; },
@@ -1045,6 +1051,7 @@ for (var l in X) Object.assign(I[l], X[l]);
   function notifs() {
     var n = [];
     if (D.contract === 'none' || D.contract === 'rejected') n.push({ t: t('n_contract'), go: '#/m/contract', urgent: true });
+    if (D.plan === 'opt' && !D.planOk) n.push({ t: t('n_confirm_plan'), go: '#/m/shoots', urgent: true });
     if (balance() > 0) n.push({ t: t('n_balance', { a: ft(balance()) }), go: '#/m/home', urgent: true });
     if (fullyPaid() && !D.booking) n.push({ t: t('n_book'), go: '#/m/shoots', urgent: true });
     if (newInq()) n.push({ t: t('n_inq', { n: newInq() }), go: '#/m/inquiries' });
@@ -1104,6 +1111,11 @@ for (var l in X) Object.assign(I[l], X[l]);
   }
 
   /* ================= MODEL: HOME ================= */
+  function planConfirmCard(compact) {
+    if (D.planOk || D.plan !== 'opt') return '';
+    return '<section class="card confirm-card"><div style="flex:1;min-width:220px"><div class="row" style="gap:8px"><span class="chip ok">' + esc(t('recommended')) + '</span><span style="font-weight:600">' + esc(t('plan_default_t')) + '</span></div><p class="small muted" style="margin-top:6px;line-height:1.55">' + esc(t('plan_default_s', { a: ft(PLANS.opt.price), b: ft(PLANS.standard.price) })) + '</p></div>' +
+      '<div class="row wrap" style="gap:10px"><button type="button" class="btn btn-primary" data-act="confirmplan">' + esc(t('confirm_plan')) + '</button><button type="button" class="btn" data-act="downgrade">' + esc(t('choose_std')) + '</button></div></section>';
+  }
   function vBalanceCard() {
     if (!D.plan) return '<section class="card"><div class="card-h"><h2>' + esc(t('balance')) + '</h2></div><p class="small muted">' + esc(t('no_plan')) + '</p><a class="btn btn-primary" href="#/m/shoots" style="margin-top:12px">' + esc(t('choose_plan')) + '</a></section>';
     if (fullyPaid()) return '<section class="card paid-card"><div class="bigcheck">' + I.check + '</div><div><h2 style="font-size:20px">' + esc(t('all_paid')) + '</h2><p class="small muted" style="margin-top:6px">' + esc(t('all_paid_sub', { plan: t('plan_' + D.plan), a: ft(planPrice()) })) + '</p>' + (D.booking ? '' : '<a class="btn btn-primary btn-sm" href="#/m/shoots" style="margin-top:14px">' + esc(t('book_now')) + '</a>') + '</div></section>';
@@ -1120,7 +1132,8 @@ for (var l in X) Object.assign(I[l], X[l]);
       '<div class="segs" role="group" aria-label="' + esc(t('parts_label')) + '">' + segs + '</div>' +
       '<p class="xs muted" style="margin-top:10px;line-height:1.5">' + esc(t('parts_help')) + '</p>' +
       '<div class="row between wrap" style="gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><div><div class="xs muted">' + esc(t('pay_now')) + '</div><div style="font-size:20px;font-weight:600">' + ft(amount) + '</div></div>' +
-      '<button type="button" class="btn btn-primary" data-act="payparts"' + (amount ? '' : ' disabled') + '>' + esc(t('pay_btn', { a: ft(amount) })) + '</button></div>' +
+      '<button type="button" class="btn btn-primary" data-act="payparts"' + (amount && (D.planOk || D.plan !== 'opt') ? '' : ' disabled') + '>' + esc(t('pay_btn', { a: ft(amount) })) + '</button></div>' +
+      ((D.planOk || D.plan !== 'opt') ? '' : '<p class="xs danger" style="margin-top:10px">' + esc(t('confirm_first')) + '</p>') +
       '<p class="xs muted" style="margin-top:10px">' + esc(t('stripe_note')) + '</p></section>';
   }
   function vHome() {
@@ -1132,7 +1145,7 @@ for (var l in X) Object.assign(I[l], X[l]);
     return '<div class="stack" style="gap:20px">' +
       '<div class="row between wrap" style="gap:16px"><div class="hello"><img src="' + PH.av + '" alt=""><div><h1>' + esc(t('hello', { n: 'Petra' })) + '</h1><p class="muted small" style="margin-top:4px">' + esc(D.plan ? t('plan_' + D.plan) : '') + ' · <span class="' + (isLive() ? 'accent' : 'muted') + '">' + esc(isLive() ? t('status_live') : t('status_not_live')) + '</span></p></div></div></div>' +
       '<div class="hide-d">' + availToggle(true) + '</div>' + contractCard +
-      '<div class="home-grid"><div class="stack" id="paysec">' + vBalanceCard() +
+      planConfirmCard() + '<div class="home-grid"><div class="stack" id="paysec">' + vBalanceCard() +
       '<section class="card"><div class="card-h"><h2>' + esc(t('views')) + '</h2><span class="xs muted">' + esc(t('last7')) + '</span></div>' + (isLive() ? '<div class="row" style="align-items:baseline;gap:12px"><span style="font-size:36px;font-weight:600;line-height:1">412</span><span class="small accent">' + esc(t('views_up')) + '</span></div><div class="bars" aria-hidden="true">' + views.map(function (v, i) { return '<div class="' + (i === 6 ? 'hi' : '') + '" style="height:' + v + '%"></div>'; }).join('') + '</div><div class="bar-labels">' + days.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div>' : '<p class="small muted" style="line-height:1.6">' + esc(t('views_off')) + '</p>') + '</section>' +
       '</div><div class="stack">' +
       '<section class="card"><div class="card-h"><h2>' + esc(t('upcoming')) + '</h2><a href="#/m/shoots" class="xs muted">' + esc(t('nav_shoots')) + '</a></div>' + upcoming + '</section>' +
@@ -1146,7 +1159,9 @@ for (var l in X) Object.assign(I[l], X[l]);
     var p = PLANS[id], mine = D.plan === id || (id === 'prem' && D.plan === 'prem'), rec = id === 'opt';
     var cta = '';
     if (id === 'prem') cta = '<button type="button" class="btn btn-block" data-act="premreq">' + esc(t('custom_req')) + '</button>';
+    else if (mine && id === 'opt' && !D.planOk) cta = '<div class="mine" style="color:var(--accent)">' + I.check + esc(t('preselected')) + '</div><button type="button" class="btn btn-primary btn-block" data-act="confirmplan" style="margin-top:10px">' + esc(t('confirm_plan')) + '</button>';
     else if (mine) cta = '<div class="mine">' + I.check + esc(t('your_plan')) + '</div>';
+    else if (id === 'standard' && D.plan === 'opt') cta = canDowngrade() ? '<div class="xs muted" style="margin-bottom:8px">' + esc(t('downgrade_note', { a: ft(PLANS.opt.price - PLANS.standard.price) })) + '</div><button type="button" class="btn btn-block" data-act="downgrade">' + esc(t('downgrade_btn')) + '</button>' : '<div class="xs muted" style="line-height:1.5">' + esc(t('downgrade_locked')) + '</div>';
     else if (!D.plan) cta = '<button type="button" class="btn ' + (rec ? 'btn-primary' : 'btn-light') + ' btn-block" data-act="buyplan" data-v="' + id + '">' + esc(t('buy_plan', { a: ft(DEPOSIT) })) + '</button>';
     else if (id === 'opt' && D.plan === 'standard') cta = '<div class="xs muted" style="margin-bottom:8px">' + esc(t('upgrade_diff', { a: ft(PLANS.opt.price - PLANS.standard.price) })) + '</div><button type="button" class="btn btn-primary btn-block" data-act="upgrade">' + esc(t('upgrade_btn', { a: ft(PLANS.opt.price - PLANS.standard.price) })) + '</button>';
     else cta = '<div class="xs muted">' + esc(t('included_in_yours')) + '</div>';
@@ -1157,7 +1172,7 @@ for (var l in X) Object.assign(I[l], X[l]);
   function vShoots() { return vShoots0() + shootFaq(); }
   function vShoots0() {
     var html = '<div class="page-h"><div><h1>' + esc(t('nav_shoots')) + '</h1><p>' + esc(t('shoots_intro', { d: ft(DEPOSIT) })) + '</p></div></div>' +
-      '<h2 class="sec-h">' + esc(t('packages')) + '</h2><div class="pkg-cards">' + planCard('standard') + planCard('opt') + planCard('prem') + '</div>' +
+      '<h2 class="sec-h">' + esc(t('packages')) + '</h2>' + planConfirmCard() + '<div class="pkg-cards">' + planCard('standard') + planCard('opt') + planCard('prem') + '</div>' +
       
       '<h2 class="sec-h" style="margin-top:36px">' + esc(t('booking')) + '</h2>';
     if (!D.plan) return html + '<div class="card lock-card">' + I.lock + '<div>' + esc(t('book_need_plan')) + '</div></div>';
@@ -1549,6 +1564,8 @@ for (var l in X) Object.assign(I[l], X[l]);
       case 'seg': var si = +a.dataset.i; set({ payUpTo: S.payUpTo === si ? (si > D.paidParts ? si - 1 : null) : si }); break;
       case 'payparts': var up = S.payUpTo == null ? D.paidParts : S.payUpTo, amt = 0, cnt = 0; for (var i = D.paidParts; i <= up && i < PARTS; i++) { amt += partAmt(i); cnt++; } if (!amt) break;
         startPay({ kind: 'parts', amount: amt, parts: cnt, item: cnt === 1 ? 'pay_item_part' : 'pay_item_parts', v: { from: D.paidParts + 1, to: D.paidParts + cnt, plan: t('plan_' + D.plan) } }); break;
+      case 'confirmplan': D.planOk = true; save(); toast(t('plan_ok_toast', { p: t('plan_' + D.plan) })); break;
+      case 'downgrade': if (!canDowngrade()) { toast(t('downgrade_locked')); break; } D.plan = 'standard'; D.basePrice = PLANS.standard.price; D.planOk = true; S.payUpTo = null; save(); toast(t('downgraded_toast')); break;
       case 'upgrade': startPay({ kind: 'upgrade', amount: PLANS.opt.price - PLANS.standard.price, item: 'pay_item_upgrade' }); break;
       case 'buyplan': startPay({ kind: 'buy', plan: a.dataset.v, amount: DEPOSIT, item: 'pay_item_buy', v: { plan: t('plan_' + a.dataset.v) } }); break;
       case 'influreq': D.influReq = true; save(); toast(t('influ_toast')); break;
