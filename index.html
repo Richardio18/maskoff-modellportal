@@ -444,6 +444,40 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .tb-dot{position:absolute;top:-3px;right:-6px;width:10px;height:10px;border-radius:50%;background:#E5484D;border:2px solid #050607}
 .stripe{font-weight:800;font-size:13px;color:#fff;background:#635BFF;padding:4px 8px;border-radius:6px;letter-spacing:-.02em}
 @media (max-width:640px){.warn-card{flex-wrap:wrap}.warn-card>div{flex:1 1 calc(100% - 60px)}.warn-card .btn{width:100%;justify-content:center}.paid-card{flex-direction:column;align-items:flex-start}.status-card{flex-direction:column;align-items:flex-start}.booking-done{flex-direction:column}}
+/* packages detail */
+.pk-head{margin-top:10px;font-size:14px;font-weight:600;color:var(--accent)}
+.pkg-card ul.pk-list{margin:12px 0 0;padding-left:18px;display:grid;gap:7px;font-size:13.5px;line-height:1.5;color:var(--text-2)}
+.pkg-card ul.pk-list b{color:var(--text);font-weight:600}
+.faq{display:grid;gap:8px}
+.faq details{padding:14px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px}
+.faq p{margin:10px 0 0;color:var(--text-2);font-size:14px;line-height:1.6}
+/* badges */
+.btiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:1280px){.btiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.btiers{grid-template-columns:minmax(0,1fr)}}
+.btier{display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:left;padding:16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);cursor:pointer}
+.btier:hover{border-color:var(--tc)}
+.btier.on{border:2px solid var(--tc);padding:15px;background:color-mix(in srgb,var(--tc) 7%,var(--surface))}
+.btier.dia{border-style:dashed}.btier.dia.on{border-style:solid}
+.bt-name{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--tc);color:#0b0b0b;font-weight:700;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.btier ul{margin:0;padding-left:16px;display:grid;gap:5px;font-size:13px;line-height:1.45;color:var(--text-2)}
+.btier ul li::marker{color:var(--tc)}
+.bt-prices{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:13px}
+.bt-prices div{display:flex;justify-content:space-between;gap:8px}
+.bt-prices span{font-weight:600}
+.bt-price{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:20px;font-weight:700}
+.tier-dot{width:40px;height:40px;border-radius:50%;flex-shrink:0}
+.badge-side{position:sticky;top:88px}
+.badge-side .durs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cond{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:var(--text-2)}
+.binfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+@media (max-width:900px){.binfo{grid-template-columns:minmax(0,1fr)}}
+.binfo>div{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.binfo .i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;font-style:italic}
+.binfo p{margin:0;font-size:13px;line-height:1.55;color:var(--text-2)}
+.binfo b{color:var(--text)}
+@media (max-width:1023px){.badge-side{position:static}}
 
 </style>
 </head>
@@ -730,6 +764,96 @@ sk: {
 }
 };
 
+(function (I) {
+var X = {
+hu: {
+  pk_std_head: '10–15 kész portfóliókép', pk_opt_head: '20–25 kész portfóliókép',
+  pk_std_1: '**Profi fotós** a portfóliód elkészítéséhez', pk_std_2: '**Profi fotóstúdió** stúdióvilágítással és a fotózás technikai felszerelésével', pk_std_3: '**Modellmentor és workshop** a pózok, a testtartás és az arckifejezések gyakorlásához', pk_std_4: '**Styling** a saját ruháid összeállításához', pk_std_5: '**Fodrász** a frizurád elkészítéséhez', pk_std_6: '**Sminkes** a fotózás előtti felkészítéshez', pk_std_7: '**Fotózás 3 saját szettben** – streetwear, hétköznapi és elegáns összeállításban', pk_std_8: '**Ajándékcsomag:** Monster márkájú termékek, aláírt MASKOFF Models részvételi oklevél, kiegészítők', pk_std_9: '**10 perces oktatóvideó** a workshop utánra',
+  pk_opt_1: '**Profi fotós** a portfóliód elkészítéséhez', pk_opt_2: '**Profi fotóstúdió** stúdióvilágítással és a fotózás technikai felszerelésével', pk_opt_3: '**Egyéni fotózási koncepció** a stílusodhoz és a választott modellkedési területhez', pk_opt_4: '**Személyre szabott mentorálás** és pózgyakorlás modellmentorral', pk_opt_5: '**Teljes körű styling** minden szettedhez', pk_opt_6: '**Fodrász** a frizurád elkészítéséhez', pk_opt_7: '**Szettenkénti smink** a sminkestől', pk_opt_8: '**Fotózás 3–5 saját szettben**, többféle háttérrel', pk_opt_9: '**Ajándékcsomag:** Monster márkájú termékek, aláírt MASKOFF Models részvételi oklevél, kiegészítők', pk_opt_10: '**10 perces oktatóvideó** a workshop utánra', pk_opt_11: '**3 hónap Arany badge** külön platformmegállapodás esetén – a profilod díj nélkül előrébb jelenik meg a listában',
+  faq: 'Gyakori kérdések', faq_q1: 'Mikor kapom meg a képeket?', faq_a1: 'A fotózást követő első munkanaptól számítva legkésőbb 30 munkanapon belül. Az átadás módját, az utómunkát, a fotózás helyét és várható időtartamát megrendelés előtt írásban egyeztetjük.',
+  faq_q2: 'Használhatom a képeket más ügynökségnél?', faq_a2: 'Igen, a kész képeket saját portfóliódban használhatod, és más cégeknek is bemutathatod. A fotózás nem jár kizárólagossággal.',
+  faq_q3: 'Kötelező regisztrálnom a platformra?', faq_a3: 'A fotózás önállóan megrendelhető. A weboldalon való megjelenésről külön állapodunk meg. A feltüntetett árak a fotózási csomagok teljes díjai. Modellmunkát vagy bevételt nem garantálunk.',
+  badge_intro: 'Nem kötelező – extra láthatóság, több lehetőség. A badge kiemeli a profilodat, fizetés után azonnal megjelenik.',
+  tier_influ: 'Influenszer', tier_viral: 'Virál', tier_bronz: 'Bronz', tier_ezust: 'Ezüst', tier_arany: 'Arany', tier_gyemant: 'Gyémánt', free: 'Ingyenes',
+  tier_influ_f1: 'Extra láthatóság a platformon', tier_influ_f2: 'Segít gyorsabban elérni a lehetőségeket',
+  tier_viral_f1: 'Enyhe kiemelés a keresésekben (kb. +10% elérés)', tier_viral_f2: 'Több megjelenés az ajánlásokban', tier_viral_f3: 'Profilod frissként jelenik meg a listákban',
+  tier_bronz_f1: 'Bronz profilkeret a profilod körül', tier_bronz_f2: 'Előrébb a keresési találatokban (kb. +15–25% elérés)', tier_bronz_f3: 'Kiemelt jelölés a profilodon',
+  tier_ezust_f1: 'Ezüst profilkeret', tier_ezust_f2: 'Megjelenés az „Ajánlott modellek” részen', tier_ezust_f3: 'Profilod prémium helyeken több megjelenést kap (kb. +30–50% elérés)',
+  tier_arany_f1: 'Arany profilkeret', tier_arany_f2: 'Fix kiemelt helyezés a keresési listán', tier_arany_f3: 'Kiemelt ajánlási prioritás (kb. +60–80% elérés)', tier_arany_f4: 'Több esély a felkérésekre',
+  tier_gyemant_f1: 'Gyémánt profilkeret', tier_gyemant_f2: 'Maximális láthatóság (kb. +100–150% elérés)', tier_gyemant_f3: 'Elsőbbségi pozíció az ajánlott modellek listáján', tier_gyemant_f4: 'Kiemelt hely az első helyeken a felületeken',
+  influ_cond_short: '10 000 követő vagy havi virál MASKOFF videó', influ_cond_t: 'Feltételek', influ_c1: 'Minimum 10 000 követő TikTokon vagy Instagramon', influ_c2: 'Havi 2–3 videó vagy story a MASKOFF Models-ről', influ_c3: 'A MASKOFF Models oldal megjelölése a tartalmakban',
+  influ_req: 'Influenszer badge igénylése', influ_sent: 'Igénylés elküldve', influ_toast: 'Elküldtük az igénylést. Ellenőrizzük a fiókodat, és e-mailben jelzünk.', influ_pending: 'Igénylés elbírálás alatt',
+  binfo_1: 'A badge-ek **NEM kötelezőek**. Minden modell ugyanúgy kap munkalehetőséget badge nélkül is.', binfo_2: 'A badge-ek **korlátozott számban** érhetők el, így nem mindenki kaphatja meg a legmagasabb szinteket.', binfo_3: 'A rendszer célja nem az, hogy bárki kimaradjon, hanem hogy aki szeretne **extra figyelmet** kapni, könnyebben ki tudjon emelkedni.',
+  badge_q: 'Kérdésed van valamelyik badge-ről?', write_us: 'Írj nekünk bátran!', no_badge: 'Most nincs aktív badge-ed. A badge nem kötelező – ha szeretnél kiemelkedni, válassz egyet.',
+  bot_visible: 'A profilodat badge-dzsel tudod kiemelni (nem kötelező):\n• Influenszer – ingyenes, 10 000 követőtől\n• Virál – {v}-tól\n• Bronz – {a}-tól\n• Ezüst – {b}-tól\n• Arany – {c}-tól\n• Gyémánt – {d}-tól (maximális láthatóság)\nAz árak 2 hónapra szólnak. Emellett sokat segít, ha az adatlapod 100%-ig ki van töltve.'
+},
+en: {
+  pk_std_head: '10–15 finished portfolio photos', pk_opt_head: '20–25 finished portfolio photos',
+  pk_std_1: '**Professional photographer** for your portfolio', pk_std_2: '**Professional photo studio** with studio lighting and full equipment', pk_std_3: '**Model mentor and workshop** to practise poses, posture and expressions', pk_std_4: '**Styling** of your own outfits', pk_std_5: '**Hairdresser** to do your hair', pk_std_6: '**Make-up artist** to get you ready', pk_std_7: '**Shoot in 3 of your own outfits** – streetwear, casual and elegant', pk_std_8: '**Gift pack:** Monster branded products, signed MASKOFF Models certificate, accessories', pk_std_9: '**10-minute tutorial video** after the workshop',
+  pk_opt_1: '**Professional photographer** for your portfolio', pk_opt_2: '**Professional photo studio** with studio lighting and full equipment', pk_opt_3: '**Personal shoot concept** for your style and chosen modelling area', pk_opt_4: '**Personal mentoring** and pose practice with a model mentor', pk_opt_5: '**Full styling** for every outfit', pk_opt_6: '**Hairdresser** to do your hair', pk_opt_7: '**Make-up for each outfit** by a make-up artist', pk_opt_8: '**Shoot in 3–5 of your own outfits**, with several backdrops', pk_opt_9: '**Gift pack:** Monster branded products, signed MASKOFF Models certificate, accessories', pk_opt_10: '**10-minute tutorial video** after the workshop', pk_opt_11: '**3 months of Gold badge** with a separate platform agreement – your profile shows higher in the list at no extra cost',
+  faq: 'FAQ', faq_q1: 'When do I get the photos?', faq_a1: 'Within 30 working days at the latest, counted from the first working day after the shoot. Delivery, retouching, location and expected length are agreed in writing before you order.',
+  faq_q2: 'Can I use the photos with other agencies?', faq_a2: 'Yes, you can use the finished photos in your own portfolio and show them to other companies. The shoot comes with no exclusivity.',
+  faq_q3: 'Do I have to register on the platform?', faq_a3: 'The shoot can be ordered on its own. Appearing on the website is agreed separately. Listed prices are the full fees of the packages. We don\'t guarantee modelling work or income.',
+  badge_intro: 'Optional – extra visibility, more opportunities. A badge highlights your profile and appears right after payment.',
+  tier_influ: 'Influencer', tier_viral: 'Viral', tier_bronz: 'Bronze', tier_ezust: 'Silver', tier_arany: 'Gold', tier_gyemant: 'Diamond', free: 'Free',
+  tier_influ_f1: 'Extra visibility on the platform', tier_influ_f2: 'Helps you reach opportunities faster',
+  tier_viral_f1: 'A light boost in searches (approx. +10% reach)', tier_viral_f2: 'More appearances in recommendations', tier_viral_f3: 'Your profile shows as fresh in the lists',
+  tier_bronz_f1: 'Bronze frame around your profile', tier_bronz_f2: 'Higher in search results (approx. +15–25% reach)', tier_bronz_f3: 'Highlighted mark on your profile',
+  tier_ezust_f1: 'Silver profile frame', tier_ezust_f2: 'Shown in the "Recommended models" section', tier_ezust_f3: 'More appearances in premium spots (approx. +30–50% reach)',
+  tier_arany_f1: 'Gold profile frame', tier_arany_f2: 'Fixed featured position in search', tier_arany_f3: 'Priority in recommendations (approx. +60–80% reach)', tier_arany_f4: 'More chances of being booked',
+  tier_gyemant_f1: 'Diamond profile frame', tier_gyemant_f2: 'Maximum visibility (approx. +100–150% reach)', tier_gyemant_f3: 'Priority position in the recommended models list', tier_gyemant_f4: 'Featured in the top spots across the site',
+  influ_cond_short: '10,000 followers or a monthly viral MASKOFF video', influ_cond_t: 'Requirements', influ_c1: 'At least 10,000 followers on TikTok or Instagram', influ_c2: '2–3 videos or stories a month about MASKOFF Models', influ_c3: 'Tagging MASKOFF Models in your content',
+  influ_req: 'Apply for Influencer badge', influ_sent: 'Application sent', influ_toast: 'Application sent. We\'ll check your account and let you know by email.', influ_pending: 'Application under review',
+  binfo_1: 'Badges are **NOT mandatory**. Every model gets job opportunities without a badge too.', binfo_2: 'Badges are available in **limited numbers**, so not everyone can get the highest levels.', binfo_3: 'The aim is not to leave anyone out, but to help those who want **extra attention** stand out more easily.',
+  badge_q: 'Have a question about a badge?', write_us: 'Write to us!', no_badge: 'You have no active badge. Badges are optional – pick one if you\'d like to stand out.',
+  bot_visible: 'You can boost your profile with a badge (optional):\n• Influencer – free, from 10,000 followers\n• Viral – from {v}\n• Bronze – from {a}\n• Silver – from {b}\n• Gold – from {c}\n• Diamond – from {d} (maximum visibility)\nPrices are for 2 months. A 100% complete profile helps a lot too.'
+},
+ro: {
+  pk_std_head: '10–15 poze de portofoliu finale', pk_opt_head: '20–25 poze de portofoliu finale',
+  pk_std_1: '**Fotograf profesionist** pentru portofoliul tău', pk_std_2: '**Studio foto profesionist** cu lumini de studio și echipament complet', pk_std_3: '**Mentor de modeling și workshop** pentru exersarea pozelor, a ținutei și a expresiilor', pk_std_4: '**Styling** pentru propriile tale haine', pk_std_5: '**Coafor** pentru coafura ta', pk_std_6: '**Make-up artist** pentru pregătirea dinaintea ședinței', pk_std_7: '**Ședință în 3 ținute proprii** – streetwear, casual și elegant', pk_std_8: '**Pachet cadou:** produse Monster, diplomă de participare MASKOFF Models semnată, accesorii', pk_std_9: '**Video tutorial de 10 minute** după workshop',
+  pk_opt_1: '**Fotograf profesionist** pentru portofoliul tău', pk_opt_2: '**Studio foto profesionist** cu lumini de studio și echipament complet', pk_opt_3: '**Concept foto personalizat** pentru stilul tău și domeniul ales', pk_opt_4: '**Mentorat personalizat** și exersarea pozelor cu un mentor', pk_opt_5: '**Styling complet** pentru fiecare ținută', pk_opt_6: '**Coafor** pentru coafura ta', pk_opt_7: '**Machiaj pentru fiecare ținută** de la make-up artist', pk_opt_8: '**Ședință în 3–5 ținute proprii**, cu mai multe fundaluri', pk_opt_9: '**Pachet cadou:** produse Monster, diplomă de participare MASKOFF Models semnată, accesorii', pk_opt_10: '**Video tutorial de 10 minute** după workshop', pk_opt_11: '**3 luni de insignă Aur** în cazul unui acord separat pentru platformă – profilul tău apare mai sus în listă fără cost',
+  faq: 'Întrebări frecvente', faq_q1: 'Când primesc pozele?', faq_a1: 'În cel mult 30 de zile lucrătoare, socotite de la prima zi lucrătoare după ședință. Modul de predare, retușul, locația și durata estimată le stabilim în scris înainte de comandă.',
+  faq_q2: 'Pot folosi pozele la alte agenții?', faq_a2: 'Da, poți folosi pozele finale în portofoliul tău și le poți prezenta și altor firme. Ședința nu implică exclusivitate.',
+  faq_q3: 'Trebuie să mă înregistrez pe platformă?', faq_a3: 'Ședința poate fi comandată separat. Apariția pe site se stabilește separat. Prețurile afișate sunt costurile totale ale pachetelor. Nu garantăm joburi de modeling sau venituri.',
+  badge_intro: 'Opțional – vizibilitate extra, mai multe oportunități. Insigna îți evidențiază profilul și apare imediat după plată.',
+  tier_influ: 'Influencer', tier_viral: 'Viral', tier_bronz: 'Bronz', tier_ezust: 'Argint', tier_arany: 'Aur', tier_gyemant: 'Diamant', free: 'Gratuit',
+  tier_influ_f1: 'Vizibilitate extra pe platformă', tier_influ_f2: 'Te ajută să ajungi mai repede la oportunități',
+  tier_viral_f1: 'Evidențiere ușoară în căutări (cca +10% acoperire)', tier_viral_f2: 'Mai multe apariții în recomandări', tier_viral_f3: 'Profilul tău apare ca nou în liste',
+  tier_bronz_f1: 'Ramă Bronz în jurul profilului', tier_bronz_f2: 'Mai sus în rezultatele căutării (cca +15–25% acoperire)', tier_bronz_f3: 'Marcaj evidențiat pe profil',
+  tier_ezust_f1: 'Ramă Argint pe profil', tier_ezust_f2: 'Apariție în secțiunea „Modele recomandate”', tier_ezust_f3: 'Mai multe apariții în locuri premium (cca +30–50% acoperire)',
+  tier_arany_f1: 'Ramă Aur pe profil', tier_arany_f2: 'Poziție evidențiată fixă în căutare', tier_arany_f3: 'Prioritate în recomandări (cca +60–80% acoperire)', tier_arany_f4: 'Mai multe șanse la solicitări',
+  tier_gyemant_f1: 'Ramă Diamant pe profil', tier_gyemant_f2: 'Vizibilitate maximă (cca +100–150% acoperire)', tier_gyemant_f3: 'Poziție prioritară în lista modelelor recomandate', tier_gyemant_f4: 'Evidențiat pe primele locuri de pe site',
+  influ_cond_short: '10.000 de urmăritori sau un video viral MASKOFF lunar', influ_cond_t: 'Condiții', influ_c1: 'Minimum 10.000 de urmăritori pe TikTok sau Instagram', influ_c2: '2–3 videoclipuri sau story-uri pe lună despre MASKOFF Models', influ_c3: 'Etichetarea MASKOFF Models în conținut',
+  influ_req: 'Solicit insigna Influencer', influ_sent: 'Solicitare trimisă', influ_toast: 'Solicitare trimisă. Îți verificăm contul și te anunțăm pe e-mail.', influ_pending: 'Solicitare în evaluare',
+  binfo_1: 'Insignele **NU sunt obligatorii**. Fiecare model primește oportunități de lucru și fără insignă.', binfo_2: 'Insignele sunt disponibile în **număr limitat**, așa că nu toată lumea poate primi nivelurile cele mai înalte.', binfo_3: 'Scopul nu este ca cineva să rămână pe dinafară, ci ca cei care vor **atenție extra** să iasă mai ușor în evidență.',
+  badge_q: 'Ai o întrebare despre o insignă?', write_us: 'Scrie-ne!', no_badge: 'Nu ai o insignă activă. Insignele sunt opționale – alege una dacă vrei să ieși în evidență.',
+  bot_visible: 'Îți poți evidenția profilul cu o insignă (opțional):\n• Influencer – gratuit, de la 10.000 de urmăritori\n• Viral – de la {v}\n• Bronz – de la {a}\n• Argint – de la {b}\n• Aur – de la {c}\n• Diamant – de la {d} (vizibilitate maximă)\nPrețurile sunt pentru 2 luni. Ajută mult și un profil completat 100%.'
+},
+sk: {
+  pk_std_head: '10–15 hotových portfóliových fotiek', pk_opt_head: '20–25 hotových portfóliových fotiek',
+  pk_std_1: '**Profesionálny fotograf** na tvoje portfólio', pk_std_2: '**Profesionálne fotoštúdio** so štúdiovým svetlom a kompletným vybavením', pk_std_3: '**Modelingový mentor a workshop** na nácvik póz, držania tela a výrazov', pk_std_4: '**Styling** tvojho vlastného oblečenia', pk_std_5: '**Kaderník** na úpravu vlasov', pk_std_6: '**Vizážistka** na prípravu pred fotením', pk_std_7: '**Fotenie v 3 vlastných outfitoch** – streetwear, každodenný a elegantný', pk_std_8: '**Darčekový balíček:** produkty Monster, podpísaný certifikát MASKOFF Models, doplnky', pk_std_9: '**10-minútové výukové video** po workshope',
+  pk_opt_1: '**Profesionálny fotograf** na tvoje portfólio', pk_opt_2: '**Profesionálne fotoštúdio** so štúdiovým svetlom a kompletným vybavením', pk_opt_3: '**Vlastný koncept fotenia** podľa tvojho štýlu a zvolenej oblasti modelingu', pk_opt_4: '**Osobný mentoring** a nácvik póz s mentorom', pk_opt_5: '**Kompletný styling** ku každému outfitu', pk_opt_6: '**Kaderník** na úpravu vlasov', pk_opt_7: '**Make-up ku každému outfitu** od vizážistky', pk_opt_8: '**Fotenie v 3–5 vlastných outfitoch** s viacerými pozadiami', pk_opt_9: '**Darčekový balíček:** produkty Monster, podpísaný certifikát MASKOFF Models, doplnky', pk_opt_10: '**10-minútové výukové video** po workshope', pk_opt_11: '**3 mesiace Zlatého odznaku** pri samostatnej dohode o platforme – tvoj profil bude bez poplatku vyššie v zozname',
+  faq: 'Časté otázky', faq_q1: 'Kedy dostanem fotky?', faq_a1: 'Najneskôr do 30 pracovných dní od prvého pracovného dňa po fotení. Spôsob odovzdania, retuš, miesto a predpokladanú dĺžku fotenia dohodneme písomne pred objednávkou.',
+  faq_q2: 'Môžem fotky použiť aj v inej agentúre?', faq_a2: 'Áno, hotové fotky môžeš použiť vo vlastnom portfóliu a ukázať ich aj iným firmám. Fotenie nie je spojené s exkluzivitou.',
+  faq_q3: 'Musím sa registrovať na platforme?', faq_a3: 'Fotenie sa dá objednať samostatne. O zobrazení na webe sa dohodneme zvlášť. Uvedené ceny sú celkové ceny balíkov. Modelingovú prácu ani príjem negarantujeme.',
+  badge_intro: 'Nepovinné – viac viditeľnosti, viac príležitostí. Odznak zvýrazní tvoj profil a zobrazí sa hneď po zaplatení.',
+  tier_influ: 'Influencer', tier_viral: 'Virál', tier_bronz: 'Bronzový', tier_ezust: 'Strieborný', tier_arany: 'Zlatý', tier_gyemant: 'Diamantový', free: 'Zadarmo',
+  tier_influ_f1: 'Extra viditeľnosť na platforme', tier_influ_f2: 'Pomáha ti rýchlejšie sa dostať k príležitostiam',
+  tier_viral_f1: 'Mierne zvýraznenie vo vyhľadávaní (cca +10 % dosah)', tier_viral_f2: 'Viac zobrazení v odporúčaniach', tier_viral_f3: 'Tvoj profil sa v zoznamoch zobrazuje ako nový',
+  tier_bronz_f1: 'Bronzový rámik okolo profilu', tier_bronz_f2: 'Vyššie vo výsledkoch vyhľadávania (cca +15–25 % dosah)', tier_bronz_f3: 'Zvýraznené označenie na profile',
+  tier_ezust_f1: 'Strieborný rámik profilu', tier_ezust_f2: 'Zobrazenie v sekcii „Odporúčané modelky“', tier_ezust_f3: 'Viac zobrazení na prémiových miestach (cca +30–50 % dosah)',
+  tier_arany_f1: 'Zlatý rámik profilu', tier_arany_f2: 'Pevné zvýraznené miesto vo vyhľadávaní', tier_arany_f3: 'Prednosť v odporúčaniach (cca +60–80 % dosah)', tier_arany_f4: 'Viac šancí na ponuky',
+  tier_gyemant_f1: 'Diamantový rámik profilu', tier_gyemant_f2: 'Maximálna viditeľnosť (cca +100–150 % dosah)', tier_gyemant_f3: 'Prednostná pozícia v zozname odporúčaných modeliek', tier_gyemant_f4: 'Zvýraznenie na prvých miestach na stránke',
+  influ_cond_short: '10 000 sledovateľov alebo mesačné virálne video MASKOFF', influ_cond_t: 'Podmienky', influ_c1: 'Minimálne 10 000 sledovateľov na TikToku alebo Instagrame', influ_c2: '2–3 videá alebo stories mesačne o MASKOFF Models', influ_c3: 'Označenie MASKOFF Models v obsahu',
+  influ_req: 'Požiadať o Influencer odznak', influ_sent: 'Žiadosť odoslaná', influ_toast: 'Žiadosť odoslaná. Skontrolujeme tvoj účet a dáme ti vedieť e-mailom.', influ_pending: 'Žiadosť sa posudzuje',
+  binfo_1: 'Odznaky **NIE sú povinné**. Každá modelka dostáva pracovné príležitosti aj bez odznaku.', binfo_2: 'Odznaky sú dostupné v **obmedzenom počte**, takže najvyššie úrovne nemôže dostať každý.', binfo_3: 'Cieľom nie je, aby niekto zostal bokom, ale aby tí, ktorí chcú **extra pozornosť**, ľahšie vynikli.',
+  badge_q: 'Máš otázku k odznaku?', write_us: 'Napíš nám!', no_badge: 'Nemáš aktívny odznak. Odznaky sú nepovinné – vyber si, ak chceš vyniknúť.',
+  bot_visible: 'Profil môžeš zvýrazniť odznakom (nepovinné):\n• Influencer – zadarmo, od 10 000 sledovateľov\n• Virál – od {v}\n• Bronzový – od {a}\n• Strieborný – od {b}\n• Zlatý – od {c}\n• Diamantový – od {d} (maximálna viditeľnosť)\nCeny sú na 2 mesiace. Veľmi pomôže aj profil vyplnený na 100 %.'
+}
+};
+for (var l in X) Object.assign(I[l], X[l]);
+})(window.__I18N__);
+
 </script>
 <script>
 (function () {
@@ -738,7 +862,7 @@ sk: {
 
   /* ================= helpers ================= */
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function ft(n) { return Math.round(n).toLocaleString('hu-HU').replace(/\u00a0/g, ' ') + ' Ft'; }
+  function ft(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Ft'; }
   function initials(n) { return n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2); }
   var store = { get: function (k, d) { try { var v = localStorage.getItem('mm2_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('mm2_' + k, JSON.stringify(v)); } catch (e) {} } };
   var LANGS = [['hu', 'Magyar'], ['en', 'English'], ['ro', 'Română'], ['sk', 'Slovenčina']];
@@ -782,8 +906,8 @@ sk: {
   /* ================= business data ================= */
   var DEPOSIT = 15000, CAP = 4, PARTS = 7;
   var PLANS = {
-    standard: { price: 85000, seats: 1, maxPhotos: 15, items: ['pk_std_1', 'pk_std_2', 'pk_std_3'] },
-    opt: { price: 145000, seats: 2, maxPhotos: 20, items: ['pk_opt_1', 'pk_opt_2', 'pk_opt_3', 'pk_opt_4'] },
+    standard: { price: 85000, seats: 1, maxPhotos: 15, head: 'pk_std_head', items: ['pk_std_1', 'pk_std_2', 'pk_std_3', 'pk_std_4', 'pk_std_5', 'pk_std_6', 'pk_std_7', 'pk_std_8', 'pk_std_9'] },
+    opt: { price: 145000, seats: 2, maxPhotos: 20, head: 'pk_opt_head', items: ['pk_opt_1', 'pk_opt_2', 'pk_opt_3', 'pk_opt_4', 'pk_opt_5', 'pk_opt_6', 'pk_opt_7', 'pk_opt_8', 'pk_opt_9', 'pk_opt_10', 'pk_opt_11'] },
     prem: { price: 0, seats: 2, maxPhotos: 20, items: ['pk_prem_1', 'pk_prem_2', 'pk_prem_3'] }
   };
   var SHOOT_DAYS = ['2027-01-10', '2027-01-24'], HOURS = [10, 11, 12, 13, 14, 15, 16, 17];
@@ -802,9 +926,13 @@ sk: {
     { id: 'o5', type: 'Munka', paid: false, title: 'TFP fotózás portfólióhoz', group: 'Fotósok és modellek', loc: 'Budapest, Margitsziget', when: 'Január 3.', posted: '2026-12-15', url: 'https://www.facebook.com/groups/' }
   ];
   var PHOTOS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'];
-  var TIERS = [{ id: 'bronz', col: 'var(--bronze)' }, { id: 'ezust', col: 'var(--silver)' }, { id: 'arany', col: 'var(--gold)' }];
+  var TIERS = [
+    { id: 'influ', col: '#3BC9DB', feats: 2, free: true }, { id: 'viral', col: '#F28C28', feats: 3 }, { id: 'bronz', col: 'var(--bronze)', feats: 3 },
+    { id: 'ezust', col: 'var(--silver)', feats: 3 }, { id: 'arany', col: 'var(--gold)', feats: 4 }, { id: 'gyemant', col: '#4F8BFF', feats: 4 }];
+  function tierOf(id) { return TIERS.filter(function (x) { return x.id === id; })[0]; }
   var DURS = [{ id: '2', m: 2 }, { id: '6', m: 6 }, { id: '12', m: 12 }, { id: '24', m: 24 }];
-  var BPRICES = { bronz: { 2: 4990, 6: 12990, 12: 21990, 24: 34990 }, ezust: { 2: 7990, 6: 19990, 12: 34990, 24: 54990 }, arany: { 2: 11990, 6: 29990, 12: 49990, 24: 79990 } };
+  var BPRICES = { viral: { 2: 7990, 6: 12990, 12: 19990, 24: 26990 }, bronz: { 2: 14990, 6: 24990, 12: 39990, 24: 69990 }, ezust: { 2: 24990, 6: 39990, 12: 64990, 24: 109990 }, arany: { 2: 39990, 6: 69990, 12: 119990, 24: 189990 }, gyemant: { 2: 69990, 6: 119990, 12: 199990, 24: 349990 } };
+  function md(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
 
   /* admin data */
   var STAGES = ['Foglaló hiányzik', 'Fizetésre vár', 'Szerződésre vár', 'Időpontot kell választani', 'Fotózásra vár', 'Képválasztásra vár', 'Aktív az oldalon'];
@@ -816,9 +944,9 @@ sk: {
     { id: 4, name: 'Példa Laura', email: 'laura@pelda.hu', cat: 'Modell', stage: 5, pkg: 'Standard', price: 85000, paid: 85000, next: 'Fotózás: január 10., 11:00', badge: '', shoot: 'Jan. 10. 11:00' },
     { id: 5, name: 'Példa Dávid', email: 'david@pelda.hu', cat: 'Modell', stage: 4, pkg: 'Standard', price: 85000, paid: 85000, next: 'Még nem foglalt időpontot', late: true, badge: '', shoot: '' },
     { id: 6, name: 'Példa Lili', email: 'lili@pelda.hu', cat: 'Influenszer', stage: 6, pkg: 'Prémium (egyedi)', price: 195000, paid: 195000, next: 'Még nem választotta ki a képeit', badge: 'Ezüst', shoot: 'Dec. 6. (kész)' },
-    { id: 7, name: 'Példa Noémi', email: 'noemi@pelda.hu', cat: 'Modell', stage: 3, pkg: 'Optimalizált', price: 145000, paid: 145000, next: 'Szerződés jóváhagyásra vár', badge: 'Arany', shoot: '' },
+    { id: 7, name: 'Példa Noémi', email: 'noemi@pelda.hu', cat: 'Modell', stage: 3, pkg: 'Optimalizált', price: 145000, paid: 145000, next: 'Szerződés jóváhagyásra vár', badge: 'Virál', shoot: '' },
     { id: 8, name: 'Példa Márk', email: 'mark@pelda.hu', cat: 'Modell', stage: 1, pkg: 'Standard', price: 85000, paid: 0, next: 'Foglaló a castingon nem érkezett', late: true, badge: '', shoot: '' },
-    { id: 9, name: 'Példa Zoé', email: 'zoe@pelda.hu', cat: 'Influenszer', stage: 7, pkg: 'Optimalizált', price: 145000, paid: 145000, next: '2 új foglalási megkeresés', badge: 'Bronz', shoot: 'Nov. 22. (kész)' }
+    { id: 9, name: 'Példa Zoé', email: 'zoe@pelda.hu', cat: 'Influenszer', stage: 7, pkg: 'Optimalizált', price: 145000, paid: 145000, next: '2 új foglalási megkeresés', badge: 'Gyémánt', shoot: 'Nov. 22. (kész)' }
   ];
   var SAMPLE_TSV = 'Név\tE-mail\tTelefon\tMagasság\tCipő\tRuha\tKategória\tCsomag\tFoglaló\n' +
     'Popper Petra\tpetra@pelda.hu\t+36 30 000 0000\t171\t40\tS\tInfluenszer\tStandard\t15000\n' +
@@ -1006,12 +1134,14 @@ sk: {
     else if (id === 'opt' && D.plan === 'standard') cta = '<div class="xs muted" style="margin-bottom:8px">' + esc(t('upgrade_diff', { a: ft(PLANS.opt.price - PLANS.standard.price) })) + '</div><button type="button" class="btn btn-primary btn-block" data-act="upgrade">' + esc(t('upgrade_btn', { a: ft(PLANS.opt.price - PLANS.standard.price) })) + '</button>';
     else cta = '<div class="xs muted">' + esc(t('included_in_yours')) + '</div>';
     return '<div class="pkg-card' + (mine ? ' mine-card' : '') + (rec && !mine ? ' rec' : '') + '"><div class="row between wrap" style="gap:8px"><span style="font-weight:600;font-size:16px">' + esc(t('plan_' + id)) + '</span>' + (rec ? '<span class="chip ok">' + esc(t('recommended')) + '</span>' : '') + (id === 'prem' ? '<span class="chip">' + esc(t('custom')) + '</span>' : '') + '</div>' +
-      '<div class="p">' + (id === 'prem' ? esc(t('by_quote')) : ft(p.price)) + '</div><ul>' + p.items.map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ul><div style="margin-top:auto;padding-top:16px">' + cta + '</div></div>';
+      '<div class="p">' + (id === 'prem' ? esc(t('by_quote')) : ft(p.price)) + '</div>' + (p.head ? '<div class="pk-head">' + esc(t(p.head)) + '</div>' : '') + '<ul class="pk-list">' + p.items.map(function (k) { return '<li>' + md(t(k)) + '</li>'; }).join('') + '</ul><div style="margin-top:auto;padding-top:16px">' + cta + '</div></div>';
   }
-  function vShoots() {
+  function shootFaq() { return '<h2 class="sec-h" style="margin-top:36px">' + esc(t('faq')) + '</h2><div class="faq">' + [1, 2, 3].map(function (i) { return '<details><summary>' + esc(t('faq_q' + i)) + '</summary><p>' + esc(t('faq_a' + i)) + '</p></details>'; }).join('') + '</div>'; }
+  function vShoots() { return vShoots0() + shootFaq(); }
+  function vShoots0() {
     var html = '<div class="page-h"><div><h1>' + esc(t('nav_shoots')) + '</h1><p>' + esc(t('shoots_intro', { d: ft(DEPOSIT) })) + '</p></div></div>' +
       '<h2 class="sec-h">' + esc(t('packages')) + '</h2><div class="pkg-cards">' + planCard('standard') + planCard('opt') + planCard('prem') + '</div>' +
-      '<p class="xs muted" style="margin-top:10px">' + esc(t('prices_soon')) + '</p>' +
+      
       '<h2 class="sec-h" style="margin-top:36px">' + esc(t('booking')) + '</h2>';
     if (!D.plan) return html + '<div class="card lock-card">' + I.lock + '<div>' + esc(t('book_need_plan')) + '</div></div>';
     if (!fullyPaid()) return html + '<div class="card lock-card">' + I.lock + '<div><div style="font-weight:600">' + esc(t('book_locked_t')) + '</div><div class="small muted" style="margin-top:4px;line-height:1.5">' + esc(t('book_locked_s', { a: ft(balance()) })) + '</div></div><a class="btn btn-primary" href="#/m/home" data-act="scrollpay">' + esc(t('go_pay')) + '</a></div>';
@@ -1110,17 +1240,28 @@ sk: {
 
   /* ================= MODEL: BADGE ================= */
   function vBadge() {
-    var total = BPRICES[S.tier][S.dur], dur = DURS.filter(function (d) { return d.id === S.dur; })[0];
-    var start = D.badge ? new Date(D.badge.until + 'T12:00') : new Date(); var exp = new Date(start); exp.setMonth(exp.getMonth() + dur.m);
-    var cur = D.badge ? '<div class="card row between" style="border-color:rgba(226,190,106,.35)"><div class="row"><span style="width:40px;height:40px;border-radius:50%;background:var(--' + (D.badge.tier === 'arany' ? 'gold' : D.badge.tier === 'ezust' ? 'silver' : 'bronze') + ')"></span><div><div class="xs muted">' + esc(t('current_badge')) + '</div><div style="font-size:18px;font-weight:600">' + esc(t('tier_' + D.badge.tier)) + '</div></div></div><div class="xs muted">' + esc(t('valid_until', { d: fmtDate(D.badge.until, { year: 'numeric', month: 'long', day: 'numeric' }) })) + '</div></div>' :
+    var tr = tierOf(S.tier), paid = !tr.free, total = paid ? BPRICES[S.tier][S.dur] : 0, dur = DURS.filter(function (d) { return d.id === S.dur; })[0];
+    var start = D.badge && D.badge.until ? new Date(D.badge.until + 'T12:00') : new Date(); var exp = new Date(start); exp.setMonth(exp.getMonth() + dur.m);
+    var cur = D.badge ? '<div class="card row between wrap" style="gap:12px;border-color:' + tierOf(D.badge.tier).col + '"><div class="row"><span class="tier-dot" style="background:' + tierOf(D.badge.tier).col + '"></span><div><div class="xs muted">' + esc(t('current_badge')) + '</div><div style="font-size:18px;font-weight:600">' + esc(t('tier_' + D.badge.tier)) + '</div></div></div><div class="xs muted">' + esc(D.badge.until ? t('valid_until', { d: fmtDate(D.badge.until, { year: 'numeric', month: 'long', day: 'numeric' }) }) : t('influ_pending')) + '</div></div>' :
       '<div class="card small muted">' + esc(t('no_badge')) + '</div>';
-    return '<div class="page-h"><div><h1>' + esc(t('nav_badge')) + '</h1><p>' + esc(t('badge_intro')) + '</p></div></div>' +
-      '<div class="badge-layout"><div class="stack" style="gap:24px">' + cur +
-      '<div><h2 class="sec-h">' + esc(t('badge_type')) + '</h2><div class="tiers">' + TIERS.map(function (x) { var on = S.tier === x.id; return '<button type="button" class="tier" data-act="tier" data-v="' + x.id + '" aria-pressed="' + on + '" style="' + (on ? 'border-color:' + x.col : '') + '"><span class="sw" style="background:' + x.col + '"></span><span><div class="n" style="color:' + x.col + '">' + esc(t('tier_' + x.id)) + '</div><div class="xs muted" style="margin-top:3px;line-height:1.4">' + esc(t('tier_' + x.id + '_d')) + '</div></span></button>'; }).join('') + '</div></div>' +
-      '<div><h2 class="sec-h">' + esc(t('duration')) + '</h2><div class="durs">' + DURS.map(function (d) { var on = S.dur === d.id; return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="dur" data-v="' + d.id + '" aria-pressed="' + on + '"><span class="p">' + esc(t('dur_' + d.id)) + '</span><span class="n">' + ft(BPRICES[S.tier][d.id]) + '</span></button>'; }).join('') + '</div></div></div>' +
-      '<aside class="card stack" style="position:sticky;top:88px"><h2 style="font-size:16px">' + esc(t('summary')) + '</h2><div class="sum-row"><span>' + esc(t('nav_badge')) + '</span><b>' + esc(t('tier_' + S.tier)) + ' · ' + esc(t('dur_' + S.dur)) + '</b></div><div class="sum-row"><span>' + esc(t('valid_to')) + '</span><b class="accent">' + esc(exp.toLocaleDateString(LOCALE[D.lang], { year: 'numeric', month: 'long', day: 'numeric' })) + '</b></div>' +
-      '<div class="sum-row" style="padding-top:12px;border-top:1px solid var(--line)"><span>' + esc(t('to_pay')) + '</span><b style="font-size:22px">' + ft(total) + '</b></div>' +
-      '<button type="button" class="btn btn-primary btn-block" data-act="paybadge" style="min-height:50px">' + esc(t('pay_card')) + '</button><p class="xs muted" style="line-height:1.5">' + esc(t('badge_note')) + '</p></aside></div>';
+    var cards = TIERS.map(function (x) {
+      var on = S.tier === x.id, feats = [];
+      for (var i = 1; i <= x.feats; i++) feats.push('<li>' + esc(t('tier_' + x.id + '_f' + i)) + '</li>');
+      var price = x.free ? '<div class="bt-price" style="color:' + x.col + '">' + esc(t('free')) + '</div><div class="xs muted" style="line-height:1.45">' + esc(t('influ_cond_short')) + '</div>' :
+        '<div class="bt-prices">' + DURS.map(function (d) { return '<div><span style="color:' + x.col + '">' + esc(t('dur_' + d.id)) + '</span><b>' + ft(BPRICES[x.id][d.id]) + '</b></div>'; }).join('') + '</div>';
+      return '<button type="button" class="btier' + (on ? ' on' : '') + (x.id === 'gyemant' ? ' dia' : '') + '" data-act="tier" data-v="' + x.id + '" aria-pressed="' + on + '" style="--tc:' + x.col + '"><span class="bt-name">' + esc(t('tier_' + x.id)) + '</span><ul>' + feats.join('') + '</ul>' + price + '</button>';
+    }).join('');
+    var side = tr.free ?
+      '<aside class="card stack badge-side"><h2 style="font-size:16px">' + esc(t('tier_influ')) + '</h2><div class="xs muted">' + esc(t('influ_cond_t')) + '</div><ul class="cond">' + [1, 2, 3].map(function (i) { return '<li>' + esc(t('influ_c' + i)) + '</li>'; }).join('') + '</ul>' +
+        '<button type="button" class="btn btn-primary btn-block" data-act="influreq" style="min-height:50px"' + (D.influReq ? ' disabled' : '') + '>' + esc(D.influReq ? t('influ_sent') : t('influ_req')) + '</button></aside>' :
+      '<aside class="card stack badge-side"><h2 style="font-size:16px">' + esc(t('summary')) + '</h2><div><div class="xs muted" style="margin-bottom:8px">' + esc(t('duration')) + '</div><div class="durs">' + DURS.map(function (d) { var o = S.dur === d.id; return '<button type="button" class="opt' + (o ? ' on' : '') + '" data-act="dur" data-v="' + d.id + '" aria-pressed="' + o + '"><span class="p">' + esc(t('dur_' + d.id)) + '</span><span class="n">' + ft(BPRICES[S.tier][d.id]) + '</span></button>'; }).join('') + '</div></div>' +
+        '<div class="sum-row"><span>' + esc(t('nav_badge')) + '</span><b>' + esc(t('tier_' + S.tier)) + ' · ' + esc(t('dur_' + S.dur)) + '</b></div><div class="sum-row"><span>' + esc(t('valid_to')) + '</span><b class="accent">' + esc(exp.toLocaleDateString(LOCALE[D.lang], { year: 'numeric', month: 'long', day: 'numeric' })) + '</b></div>' +
+        '<div class="sum-row" style="padding-top:12px;border-top:1px solid var(--line)"><span>' + esc(t('to_pay')) + '</span><b style="font-size:22px">' + ft(total) + '</b></div>' +
+        '<button type="button" class="btn btn-primary btn-block" data-act="paybadge" style="min-height:50px">' + esc(t('pay_card')) + '</button><p class="xs muted" style="line-height:1.5">' + esc(t('badge_note')) + '</p></aside>';
+    return '<div class="page-h"><div><h1>' + esc(t('nav_badge')) + '</h1><p>' + esc(t('badge_intro')) + '</p></div></div>' + cur +
+      '<div class="badge-layout" style="margin-top:20px"><div class="btiers">' + cards + '</div>' + side + '</div>' +
+      '<div class="binfo">' + [1, 2, 3].map(function (i) { return '<div><span class="i">i</span><p>' + md(t('binfo_' + i)) + '</p></div>'; }).join('') + '</div>' +
+      '<p class="small muted" style="margin-top:14px">' + esc(t('badge_q')) + ' <button type="button" class="linkbtn" data-act="chat">' + esc(t('write_us')) + '</button></p>';
   }
 
   /* ================= MODEL: PAYMENTS ================= */
@@ -1144,7 +1285,7 @@ sk: {
 
   /* ================= ADMIN ================= */
   function filtered() { var q = S.q.trim().toLowerCase(); return MODELS.filter(function (m) { return (S.stage === null || m.stage === S.stage) && (!q || (m.name + ' ' + m.email).toLowerCase().indexOf(q) >= 0); }); }
-  function badgeCol(b) { return b === 'Arany' ? 'var(--gold)' : b === 'Ezüst' ? 'var(--silver)' : b === 'Bronz' ? 'var(--bronze)' : '#5E6870'; }
+  function badgeCol(b) { return { 'Gyémánt': '#4F8BFF', 'Arany': 'var(--gold)', 'Ezüst': 'var(--silver)', 'Bronz': 'var(--bronze)', 'Virál': '#F28C28', 'Influenszer': '#3BC9DB' }[b] || '#5E6870'; }
   function vOverview() {
     var rows = filtered();
     return '<div class="page-h"><div><h1>Modellek helyzete</h1><p>Minden modell egy sorban: hol tart, mennyit fizetett, mi a következő lépés.</p></div><label class="search">' + I.search + '<input id="q" placeholder="Keresés név vagy e-mail alapján" value="' + esc(S.q) + '" aria-label="Keresés"></label></div>' +
@@ -1255,8 +1396,10 @@ sk: {
   var FAQ = [
     { id: 'forgot', k: ['elfelejt', 'jelszo', 'forgot', 'password', 'parola', 'am uitat', 'heslo', 'zabudol', 'reset'] },
     { id: 'cantgo', k: ['nem tudok menni', 'nem tudok elmenni', 'lemond', 'athelyez', 'masik idopont', 'masik napra', "can't go", 'cant go', 'cannot attend', 'reschedule', 'cancel', 'nu pot', 'anul', 'reprogram', 'nemozem', 'zrusit', 'presunut'] },
-    { id: 'human', k: ['munkatars', 'ember', 'beszelnek', 'human', 'agent', 'person', 'operator', 'clovek', 'om '] },
+    { id: 'human', k: ['munkatars', 'ember', 'beszelnek', 'human', 'agent', 'person', 'operator', 'clovek', 'coleg'] },
     { id: 'myjobs', k: ['munkaim', 'munka', 'munkalehetoseg', 'my jobs', 'jobs', 'job', 'munci', 'joburi', 'praca', 'prace', 'casting'] },
+    { id: 'whenphotos', k: ['mikor kapom', 'mikor lesznek', 'mikor erkez', 'when will i get', 'when do i get', 'cand primesc', 'kedy dostanem'] },
+    { id: 'agency', k: ['ugynokseg', 'mas cegnek', 'agency', 'agentie', 'agentur'] },
     { id: 'visible', k: ['lathatobb', 'lathato', 'kiemel', 'badge', 'visible', 'visibility', 'vizibil', 'viditeln', 'odznak', 'insigna'] },
 
     { id: 'pay', k: ['foglalo', 'hatarido', 'fizet', 'befizet', 'reszlet', 'hatralek', 'pay', 'payment', 'deposit', 'instal', 'plata', 'plati', 'rata', 'zaloha', 'platb', 'splat'] },
@@ -1289,7 +1432,9 @@ sk: {
         var dl = daysUntil(D.booking.day);
         if (dl <= 3) { bot(t('bot_too_late', { d: fmtDate(D.booking.day) }), { chips: ['chip_human'] }); break; }
         bot(t('bot_cantgo', { d: fmtDate(D.booking.day) + ', ' + D.booking.h + ':00' }), { chips: ['chip_resched', 'chip_cancel', 'chip_human'] }); break;
-      case 'visible': bot(t('bot_visible', { a: ft(BPRICES.bronz[2]), b: ft(BPRICES.ezust[2]), c: ft(BPRICES.arany[2]) }), { go: ['badge', 'prof'] }); break;
+      case 'visible': bot(t('bot_visible', { v: ft(BPRICES.viral[2]), a: ft(BPRICES.bronz[2]), b: ft(BPRICES.ezust[2]), c: ft(BPRICES.arany[2]), d: ft(BPRICES.gyemant[2]) }), { go: ['badge', 'prof'] }); break;
+      case 'whenphotos': bot(t('faq_a1'), { go: ['photos'] }); break;
+      case 'agency': bot(t('faq_a2')); break;
       case 'myjobs': bot(t('bot_myjobs'), { go: ['jobs', 'inq'] }); break;
       case 'pay': bot(t('bot_pay', { d: ft(DEPOSIT) }), { go: ['home'] }); break;
       case 'plans': bot(t('bot_plans', { a: ft(PLANS.standard.price), b: ft(PLANS.opt.price) }), { go: ['shoots'] }); break;
@@ -1389,6 +1534,7 @@ sk: {
         startPay({ kind: 'parts', amount: amt, parts: cnt, item: cnt === 1 ? 'pay_item_part' : 'pay_item_parts', v: { from: D.paidParts + 1, to: D.paidParts + cnt, plan: t('plan_' + D.plan) } }); break;
       case 'upgrade': startPay({ kind: 'upgrade', amount: PLANS.opt.price - PLANS.standard.price, item: 'pay_item_upgrade' }); break;
       case 'buyplan': startPay({ kind: 'buy', plan: a.dataset.v, amount: DEPOSIT, item: 'pay_item_buy', v: { plan: t('plan_' + a.dataset.v) } }); break;
+      case 'influreq': D.influReq = true; save(); toast(t('influ_toast')); break;
       case 'paybadge': startPay({ kind: 'badge', amount: BPRICES[S.tier][S.dur], tier: S.tier, dur: S.dur, item: 'pay_item_badge', v: { tier: t('tier_' + S.tier), dur: t('dur_' + S.dur) } }); break;
       case 'confirmpay':
         set({ paying: true });
